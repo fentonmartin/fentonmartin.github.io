@@ -1,37 +1,30 @@
-## Welcome to GitHub Pages
+# Fenton Martin
 
-You can use the [editor on GitHub](https://github.com/fentonmartin/fentonmartin.github.io/edit/master/index.md) to maintain and preview the content for your website in Markdown files.
+**Co-Founder & Chief Product Officer at Fayolex.** Empowering corporate performance, capabilities, and brand image through a holistic employee experience and engagement platform.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+📍 Jakarta, Indonesia
 
-### Markdown
+## About
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+Execution over endless chatter. I build paths where none exist and turn complex ideas into scalable, high-impact digital products. Over 100,000 minutes of global mentorship on ADPList across 32+ countries, with strategy grounded in people-first thinking.
 
-```markdown
-Syntax highlighted code block
+Open to connecting with builders, founders, and operators driving real execution.
 
-# Header 1
-## Header 2
-### Header 3
+## Experience
 
-- Bulleted
-- List
+- **Product Lead**, NDS Pakar Talenta (Jul 2026 – now)
+- **Learning Partner**, Pakar Talenta (Nov 2025 – now)
+- **Co-Founder & Chief Product Officer**, Fayolex (Mar 2025 – now)
+- **Chief Executive Officer**, NAT Indonesia (May 2023 – now)
+- **Product Marketing Associate**, PT Onde Mili Golas (Dec 2024 – Feb 2025)
+- **Head of Research Data Security**, University of Indonesia, IMERC (Feb – Dec 2024)
+- **Product Management Tutor**, Rakamin Academy (Jun 2023 – Dec 2024)
 
-1. Numbered
-2. List
+## Languages
 
-**Bold** and _Italic_ and `Code` text
+Indonesian (native or bilingual), English (professional working proficiency).
 
-[Link](url) and ![Image](src)
-```
+## Connect
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
-
-### Jekyll Themes
-
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/fentonmartin/fentonmartin.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
-
-### Support or Contact
-
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+- [LinkedIn](https://www.linkedin.com/in/fentonmartin)
+- [GitHub](https://github.com/fentonmartin)
