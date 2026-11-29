@@ -1,0 +1,7 @@
+name = "fentonmartin-wa-reveal"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Secrets (set with `wrangler secret put`, never commit):
+#   TURNSTILE_SECRET, WA_NUMBER
+# Route: attach this Worker to https://fen.my.id/api/reveal (or a subdomain) in Cloudflare.

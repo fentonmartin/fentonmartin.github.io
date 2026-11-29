@@ -1,0 +1,94 @@
+---
+// Business card. Only public contact points live here.
+// WhatsApp number is NOT in this file: it is returned by the Worker after Turnstile passes.
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '../styles/card.css';
+
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const revealEndpoint = import.meta.env.PUBLIC_REVEAL_ENDPOINT ?? '';
+const revealReady = Boolean(turnstileKey && revealEndpoint);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fenton Martin · Co-Founder & CPO, Fayolex</title>
+    <meta name="description" content="Fenton Martin, Co-Founder & Chief Product Officer at Fayolex. Jakarta, Indonesia." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://fen.my.id/" />
+    <link rel="icon" href="/avatar.jpg" />
+    <meta property="og:title" content="Fenton Martin" />
+    <meta property="og:description" content="Co-Founder & Chief Product Officer at Fayolex." />
+    <meta property="og:image" content="https://fen.my.id/avatar.jpg" />
+    <meta name="theme-color" content="#0a0a0a" />
+    {revealReady && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  </head>
+  <body>
+    <main class="card">
+      <img class="avatar" src="/avatar.jpg" alt="Fenton Martin" width="112" height="112" />
+      <h1>Fenton Martin</h1>
+      <p class="role">Co-Founder &amp; Chief Product Officer</p>
+      <p class="org">Fayolex</p>
+      <p class="loc">Jakarta, Indonesia</p>
+
+      <nav class="links" aria-label="Contact">
+        <a class="btn" href="mailto:hi@fen.my.id">Email<span>hi@fen.my.id</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/fentonmartin" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/fentonmartin" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="/fenton-martin.vcf" download>Save contact</a>
+      </nav>
+
+      <section class="wa" aria-label="WhatsApp">
+        {revealReady ? (
+          <>
+            <div class="cf-turnstile" data-sitekey={turnstileKey} data-callback="onTurnstile" data-theme="dark"></div>
+            <button id="wa-btn" class="btn btn-ghost" type="button" disabled>Show WhatsApp</button>
+            <p id="wa-out" class="wa-out" hidden></p>
+          </>
+        ) : (
+          <p class="wa-off">WhatsApp is available on request.</p>
+        )}
+      </section>
+
+      <footer class="foot">© {new Date().getFullYear()} Fenton Martin</footer>
+    </main>
+
+    {revealReady && (
+      <script is:inline define:vars={{ revealEndpoint }}>
+        let token = '';
+        window.onTurnstile = (t) => {
+          token = t;
+          document.getElementById('wa-btn').disabled = false;
+        };
+        document.getElementById('wa-btn').addEventListener('click', async () => {
+          const btn = document.getElementById('wa-btn');
+          btn.disabled = true;
+          btn.textContent = 'Checking…';
+          try {
+            const res = await fetch(revealEndpoint, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ token }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.wa) throw new Error('blocked');
+            const out = document.getElementById('wa-out');
+            out.hidden = false;
+            out.innerHTML = `<a href="https://wa.me/${data.wa}" target="_blank" rel="noopener">WhatsApp: open chat</a>`;
+            btn.hidden = true;
+          } catch (e) {
+            btn.textContent = 'Try again';
+            btn.disabled = false;
+            token = '';
+            window.turnstile?.reset();
+          }
+        });
+      </script>
+    )}
+  </body>
+</html>

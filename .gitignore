@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+worker/node_modules/
+.env
+.env.*
+.dev.vars
