@@ -149,7 +149,7 @@ h1 {
   all: unset; cursor: zoom-in; display: block; border-radius: 22px;
 }
 .qr-tap:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-.qr-box svg {
+.qr-img {
   width: min(280px, 70vw); height: auto; display: block;
   padding: 14px; box-sizing: border-box; border-radius: 22px; background: #fff;
   box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.5);
@@ -164,7 +164,7 @@ h1 {
   cursor: zoom-out;
 }
 .qr-fs[hidden] { display: none; }
-.qr-fs-box svg {
+.qr-fs-img {
   width: min(88vw, 88vh, 560px); height: auto; display: block;
 }
 .qr-fs-cap { margin: 0; font-family: var(--font-brand); font-weight: 700; font-size: 1.25rem; }
