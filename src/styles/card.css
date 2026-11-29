@@ -150,8 +150,8 @@ h1 {
 }
 .qr-tap:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .qr-img {
-  width: min(280px, 70vw); height: auto; display: block;
-  padding: 14px; box-sizing: border-box; border-radius: 22px; background: #fff;
+  width: min(250px, 66vw); height: auto; display: block;
+  padding: 4px; box-sizing: border-box; border-radius: 16px; background: #fff;
   box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.5);
 }
 .qr-cap { margin: 4px 0 0; color: var(--ink); font-weight: 600; font-size: 1rem; }
