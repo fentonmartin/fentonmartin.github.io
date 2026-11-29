@@ -1,53 +1,114 @@
-/* Monochrome card. Black, grey, white.
-   Plus Jakarta Sans for branding and headings; Inter for body text. */
+/* Liquid-glass card. Monochrome, with dark and light themes.
+   Plus Jakarta Sans for headings and branding; Inter for body text. */
 :root {
-  --bg: #0a0a0a;
-  --card: #141416;
-  --line: #2a2a2e;
-  --muted: #8e8e93;
-  --soft: #d1d1d6;
-  --ink: #f5f5f7;
-  --radius: 22px;
   --font-brand: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
   font-family: var(--font-body);
+}
+:root.dark {
   color-scheme: dark;
+  --bg: #0b0d10;
+  --ink: #f5f5f7;
+  --soft: #d1d1d6;
+  --muted: #8e8e93;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-edge: rgba(255, 255, 255, 0.22);
+  --glass-shine: rgba(255, 255, 255, 0.18);
+  --icon-bg: rgba(255, 255, 255, 0.12);
+  --blob-a: #3a3f47;
+  --blob-b: #1c1f24;
+  --blob-c: #5b616b;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #eef0f3;
+  --ink: #111113;
+  --soft: #2c2c2e;
+  --muted: #6e6e73;
+  --glass: rgba(255, 255, 255, 0.45);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --glass-shine: rgba(255, 255, 255, 0.8);
+  --icon-bg: rgba(255, 255, 255, 0.6);
+  --blob-a: #ffffff;
+  --blob-b: #c9ced6;
+  --blob-c: #dfe3e9;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
-body { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-.card {
+body {
+  min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  position: relative; overflow-x: hidden;
+}
+/* Soft colour blobs behind the glass so the blur has something to refract. */
+.backdrop {
+  position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 25%, var(--blob-a), transparent 70%),
+    radial-gradient(35% 40% at 80% 70%, var(--blob-b), transparent 70%),
+    radial-gradient(30% 30% at 60% 15%, var(--blob-c), transparent 70%),
+    var(--bg);
+  filter: blur(20px);
+}
+.glass {
+  position: relative;
   width: 100%;
-  max-width: 420px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 40px 32px 28px;
+  max-width: 400px;
+  padding: 44px 30px 26px;
   text-align: center;
+  border-radius: 32px;
+  background:
+    linear-gradient(160deg, var(--glass-shine), transparent 42%),
+    var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 var(--glass-shine),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
 }
+.theme-btn {
+  position: absolute; top: 16px; right: 16px;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--icon-bg); color: var(--ink);
+  border: 1px solid var(--glass-edge);
+}
+.theme-btn svg { width: 19px; height: 19px; }
+/* Show the icon for the mode you would switch TO. */
+:root.dark .i-sun { display: none; }
+:root.light .i-moon { display: none; }
 .avatar {
-  width: 112px; height: 112px; border-radius: 50%;
-  object-fit: cover; border: 2px solid var(--line);
+  width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--glass-edge);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
 }
-h1 { margin: 20px 0 4px; font-family: var(--font-brand); font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
-.role { margin: 0; color: var(--soft); font-weight: 500; }
-.org { margin: 2px 0 0; color: var(--muted); }
-.loc { margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; }
-.links { display: grid; gap: 10px; margin-top: 28px; }
-.btn {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 2px; padding: 13px 18px; border-radius: 999px;
-  background: var(--ink); color: var(--bg); text-decoration: none;
-  font-weight: 600; border: 1px solid var(--ink); cursor: pointer; font: inherit;
+h1 {
+  margin: 20px 0 4px; font-family: var(--font-brand);
+  font-size: 1.75rem; font-weight: 700; letter-spacing: -0.015em;
 }
-.btn span { font-size: 0.82rem; font-weight: 500; opacity: 0.7; }
-.btn:hover { opacity: 0.88; }
-.btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-.wa { margin-top: 18px; display: grid; gap: 10px; justify-items: center; }
-.wa .btn { width: 100%; }
-.wa-out { margin: 4px 0 0; }
+.role { margin: 0; color: var(--soft); font-weight: 500; font-size: 1.02rem; }
+.loc { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+.icons {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px;
+}
+.icon-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--icon-bg); color: var(--ink);
+  border: 1px solid var(--glass-edge);
+  text-decoration: none; font: inherit;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn:hover { transform: translateY(-2px); }
+.icon-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.icon-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.wa { margin-top: 18px; display: grid; gap: 12px; justify-items: center; }
+.wa-out { margin: 2px 0 0; font-size: 0.92rem; }
 .wa-out a { color: var(--ink); font-weight: 600; }
-.wa-off { margin: 0; color: var(--muted); font-size: 0.92rem; }
-.foot { margin-top: 26px; color: var(--muted); font-size: 0.8rem; }
-@media (max-width: 420px) { .card { padding: 32px 22px 22px; } h1 { font-size: 1.5rem; } }
+.foot { margin-top: 26px; color: var(--muted); font-size: 0.78rem; }
+@media (max-width: 420px) {
+  .glass { padding: 38px 22px 22px; }
+  h1 { font-size: 1.55rem; }
+}
