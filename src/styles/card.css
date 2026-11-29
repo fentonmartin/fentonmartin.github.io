@@ -149,11 +149,11 @@ h1 {
   all: unset; cursor: zoom-in; display: block; border-radius: 22px;
 }
 .qr-tap:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-.qr-img {
-  width: min(250px, 66vw); height: auto; display: block;
-  padding: 4px; box-sizing: border-box; border-radius: 16px; background: #fff;
-  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.5);
+.qr-frame {
+  display: block; width: min(250px, 66vw); aspect-ratio: 1 / 1; overflow: hidden;
+  border-radius: 16px; background: #fff; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.5);
 }
+.qr-frame img { width: 100%; height: 100%; display: block; transform: scale(1.13); }
 .qr-cap { margin: 4px 0 0; color: var(--ink); font-weight: 600; font-size: 1rem; }
 
 /* ---- full-screen QR (like berani-co-id QRIS) ---- */
@@ -196,3 +196,15 @@ html.fs-open, html.fs-open body { overflow: hidden; }
 .wa-send svg { width: 22px; height: 22px; }
 .wa-send:hover { opacity: 0.9; }
 .qr-sub { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+/* ---- light mode: give the round buttons a raised, tappable look ---- */
+:root.light .icon-btn,
+:root.light .corner,
+:root.light .wa-send {
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.32), 0 2px 4px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+:root.light .icon-btn:hover,
+:root.light .corner:hover,
+:root.light .wa-send:hover {
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.38), 0 3px 6px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
