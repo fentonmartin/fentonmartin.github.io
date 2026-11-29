@@ -7,19 +7,11 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '../styles/card.css';
-import QRCode from 'qrcode';
 
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const revealEndpoint = import.meta.env.PUBLIC_REVEAL_ENDPOINT ?? '';
 const revealReady = Boolean(turnstileKey && revealEndpoint);
 
-// QR is generated at build time as inline SVG: no request to a third-party QR service.
-const siteUrl = 'https://fen.my.id/';
-const qrSvg = await QRCode.toString(siteUrl, {
-  type: 'svg',
-  margin: 1,
-  color: { dark: '#111113', light: '#ffffff' },
-});
 ---
 <!doctype html>
 <html lang="en">
@@ -108,7 +100,7 @@ const qrSvg = await QRCode.toString(siteUrl, {
 
           <p class="scan-title">Scan QR</p>
           <button class="qr-tap" type="button" aria-label="Open QR code full screen" data-qr-full>
-            <span class="qr-box" set:html={qrSvg}></span>
+            <img class="qr-img" src="/fen-qr.png" alt="QR code for fen.my.id" width="600" height="600" />
           </button>
           <p class="qr-cap">fen.my.id</p>
           <p class="qr-sub">Scan to open fen.my.id</p>
@@ -123,7 +115,7 @@ const qrSvg = await QRCode.toString(siteUrl, {
       <button id="qr-fs-close" class="qr-fs-close" type="button" aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
-      <div class="qr-fs-box" set:html={qrSvg}></div>
+      <img class="qr-fs-img" src="/fen-qr.png" alt="QR code for fen.my.id" width="600" height="600" />
       <p class="qr-fs-cap">fen.my.id</p>
     </div>
 
