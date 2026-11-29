@@ -1,5 +1,5 @@
 /* Monochrome card. Black, grey, white.
-   Quicksand (rounded) for branding and headings; Open Sans for body text. */
+   Plus Jakarta Sans for branding and headings; Inter for body text. */
 :root {
   --bg: #0a0a0a;
   --card: #141416;
@@ -8,8 +8,8 @@
   --soft: #d1d1d6;
   --ink: #f5f5f7;
   --radius: 22px;
-  --font-brand: 'Quicksand', system-ui, sans-serif;
-  --font-body: 'Open Sans', system-ui, sans-serif;
+  --font-brand: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
   font-family: var(--font-body);
   color-scheme: dark;
 }
