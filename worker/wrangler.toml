@@ -4,4 +4,6 @@ compatibility_date = "2026-11-01"
 
 # Secrets (set with `wrangler secret put`, never commit):
 #   TURNSTILE_SECRET, WA_NUMBER
-# Route: attach this Worker to https://fen.my.id/api/reveal (or a subdomain) in Cloudflare.
+# Custom domain: reveal.fen.my.id (set in wrangler.toml below; DNS is created automatically).
+
+routes = [{ pattern = "reveal.fen.my.id", custom_domain = true }]
