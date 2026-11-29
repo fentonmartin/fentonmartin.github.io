@@ -208,3 +208,17 @@ html.fs-open, html.fs-open body { overflow: hidden; }
 :root.light .wa-send:hover {
   box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.38), 0 3px 6px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
+
+/* ---- hover for every interactive part (lift + soft transition) ---- */
+.corner { transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+.corner:hover { transform: translateY(-2px); }
+.corner:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wa-send { transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease; }
+.wa-send:hover { transform: translateY(-2px); opacity: 1; }
+.wa-send:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.qr-frame { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.qr-tap:hover .qr-frame { transform: translateY(-2px); box-shadow: 0 26px 48px -18px rgba(0, 0, 0, 0.6); }
+.qr-tap { transition: transform 0.2s ease; }
+.icon-btn:hover { background: var(--glass-shine); }
+.corner:hover { background: var(--glass-shine); }
+.wa-send:hover { background: var(--ink); }
