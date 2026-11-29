@@ -14,8 +14,6 @@ const CARD = {
   linkedin: 'https://www.linkedin.com/in/fentonmartin',
   github: 'https://github.com/fentonmartin',
   instagram: 'https://www.instagram.com/fenxm',
-  city: 'Jakarta',
-  country: 'Indonesia',
 };
 
 export default {
@@ -73,7 +71,6 @@ function buildVcard(num) {
     `URL;TYPE=LinkedIn:${CARD.linkedin}`,
     `URL;TYPE=GitHub:${CARD.github}`,
     `URL;TYPE=Instagram:${CARD.instagram}`,
-    `ADR;TYPE=WORK:;;${CARD.city};;;;${CARD.country}`,
     'END:VCARD',
     '',
   ].join('\r\n');
