@@ -2,11 +2,11 @@ BEGIN:VCARD
 VERSION:3.0
 N:Martin;Fenton;;;
 FN:Fenton Martin
-ORG:Fayolex
-TITLE:Co-Founder & Chief Product Officer
+TITLE:Entrepreneur
 EMAIL;TYPE=INTERNET:hi@fen.my.id
 URL:https://fen.my.id/
 URL;TYPE=LinkedIn:https://www.linkedin.com/in/fentonmartin
 URL;TYPE=GitHub:https://github.com/fentonmartin
+URL;TYPE=Instagram:https://www.instagram.com/fenxm
 ADR;TYPE=WORK:;;Jakarta;;;;Indonesia
 END:VCARD
