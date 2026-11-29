@@ -122,9 +122,29 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
     {revealReady && (
       <script is:inline define:vars={{ revealEndpoint, turnstileKey }}>
         (function () {
+          var KEY = 'fen-verified';
+          var TTL = 24 * 60 * 60 * 1000; // how long a successful check is remembered on this device
           var host = document.getElementById('ts-host');
           var send = document.getElementById('wa-send');
           var save = document.getElementById('save-contact');
+
+          function readCache() {
+            try {
+              var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+              if (v && v.wa && v.vcard && v.exp > Date.now()) return v;
+            } catch (e) {}
+            return null;
+          }
+          function writeCache(d) {
+            try {
+              localStorage.setItem(KEY, JSON.stringify({ wa: d.wa, vcard: d.vcard, exp: Date.now() + TTL }));
+            } catch (e) {}
+          }
+          function apply(d) {
+            send.href = 'https://wa.me/' + d.wa;
+            send.hidden = false;
+            save.href = URL.createObjectURL(new Blob([d.vcard], { type: 'text/vcard' }));
+          }
           function onToken(token) {
             fetch(revealEndpoint, {
               method: 'POST',
@@ -134,25 +154,36 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
               .then(function (r) { return r.ok ? r.json() : null; })
               .then(function (d) {
                 if (!d || !d.wa) return; // negative or error: show nothing extra
-                send.href = 'https://wa.me/' + d.wa;
-                send.hidden = false;
-                var blob = new Blob([d.vcard], { type: 'text/vcard' });
-                save.href = URL.createObjectURL(blob);
+                writeCache(d);
+                apply(d);
               })
               .catch(function () {});
           }
-          function render() {
-            if (!window.turnstile) { setTimeout(render, 150); return; }
+          var retried = false;
+          function run() {
             window.turnstile.render(host, {
               sitekey: turnstileKey,
               size: 'invisible',
               callback: onToken,
-              'error-callback': function () {},
+              // widget failed to load or was rejected: try once more after a short pause
+              'error-callback': function () {
+                if (retried) return;
+                retried = true;
+                setTimeout(function () { window.turnstile.reset(host); window.turnstile.execute(host); }, 3000);
+              },
               'expired-callback': function () {},
             });
             window.turnstile.execute(host);
           }
-          render();
+          function waitForApi(tries) {
+            if (window.turnstile) { run(); return; }
+            if (tries > 100) return; // give up after ~15s
+            setTimeout(function () { waitForApi(tries + 1); }, 150);
+          }
+
+          var cached = readCache();
+          if (cached) { apply(cached); return; } // already verified on this device: no Turnstile, no Worker call
+          waitForApi(0);
         })();
       </script>
     )}
