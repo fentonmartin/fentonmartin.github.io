@@ -19,9 +19,9 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Fenton Martin · Entrepreneur</title>
-    <meta name="description" content="Fenton Martin, Entrepreneur." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://fen.my.id/" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noimageai, noai" />
+    <meta name="googlebot" content="noindex, nofollow, nosnippet" />
+    <meta name="bingbot" content="noindex, nofollow, nosnippet" />
     <link rel="icon" href="/avatar.jpg" />
     <meta property="og:title" content="Fenton Martin" />
     <meta property="og:description" content="Entrepreneur." />
@@ -100,7 +100,7 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
 
           <p class="scan-title">Scan QR</p>
           <button class="qr-tap" type="button" aria-label="Open QR code full screen" data-qr-full>
-            <img class="qr-img" src="/fen-qr.png" alt="QR code for fen.my.id" width="600" height="600" />
+            <span class="qr-frame"><img src="/fen-qr.png" alt="QR code for fen.my.id" width="600" height="600" /></span>
           </button>
           <p class="qr-cap">fen.my.id</p>
           <p class="qr-sub">Scan to open fen.my.id</p>
