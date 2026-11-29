@@ -185,3 +185,17 @@ html.fs-open, html.fs-open body { overflow: hidden; }
   .back { padding: 60px 22px 26px; }
   h1 { font-size: 1.55rem; }
 }
+
+/* ---- verified actions (shown only after Turnstile passes) ---- */
+.ts-host { position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.wa-send {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; margin-top: 24px; padding: 15px 22px; border-radius: 999px;
+  background: var(--ink); color: var(--bg); text-decoration: none;
+  font-family: var(--font-body); font-weight: 600; font-size: 1rem;
+  border: 1px solid var(--ink);
+}
+.wa-send[hidden] { display: none; }
+.wa-send svg { width: 20px; height: 20px; }
+.wa-send:hover { opacity: 0.9; }
+.qr-sub { margin: 0; color: var(--muted); font-size: 0.85rem; }
