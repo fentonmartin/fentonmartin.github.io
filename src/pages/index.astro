@@ -122,8 +122,10 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
     {revealReady && (
       <script is:inline define:vars={{ revealEndpoint, turnstileKey }}>
         (function () {
-          var KEY = 'fen-verified';
-          var TTL = 24 * 60 * 60 * 1000; // how long a successful check is remembered on this device
+          // Bump CACHE_VERSION whenever the WhatsApp number or vCard changes: old entries are then ignored at once.
+          var CACHE_VERSION = 'v1';
+          var KEY = 'fen-verified-' + CACHE_VERSION;
+          var TTL = 14 * 24 * 60 * 60 * 1000; // 14 days
           var host = document.getElementById('ts-host');
           var send = document.getElementById('wa-send');
           var save = document.getElementById('save-contact');
