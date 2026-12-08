@@ -130,10 +130,6 @@ h1 {
 .icon-btn svg { width: 22px; height: 22px; }
 .icon-btn:hover { transform: translateY(-2px); }
 .icon-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.icon-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-.wa { margin-top: 18px; display: grid; gap: 12px; justify-items: center; }
-.wa-out { margin: 2px 0 0; font-size: 0.92rem; }
-.wa-out a { color: var(--ink); font-weight: 600; }
 .foot { margin-top: 26px; color: var(--muted); font-size: 0.78rem; }
 
 /* ---- back: QR only ---- */
