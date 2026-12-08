@@ -7,3 +7,7 @@ compatibility_date = "2026-11-01"
 # Custom domain: reveal.fen.my.id (set in wrangler.toml below; DNS is created automatically).
 
 routes = [{ pattern = "reveal.fen.my.id", custom_domain = true }]
+
+# Keep request logs and console output in the Cloudflare dashboard (Workers > Observability).
+[observability]
+enabled = true
