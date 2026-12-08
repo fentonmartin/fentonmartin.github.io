@@ -66,24 +66,33 @@ If the check fails, or the Worker isn't configured, the card still works. It jus
 
 ```text
 .
-├── .github/workflows/pages.yml   # Build and deploy to GitHub Pages
+├── .github/
+│   ├── dependabot.yml            # Weekly npm and monthly Actions updates
+│   └── workflows/
+│       ├── pages.yml             # Build and deploy the site to GitHub Pages
+│       └── worker.yml            # Deploy the Worker to Cloudflare
 ├── public/
-│   ├── avatar.jpg                # Profile photo and favicon
+│   ├── avatar.jpg                # Profile photo
+│   ├── favicon.ico / .png        # Browser icons
+│   ├── apple-touch-icon.png      # iOS home-screen icon
+│   ├── og.png                    # Link-preview image (1200×630)
 │   ├── fen-qr.png                # QR code for fen.my.id
 │   ├── fenton-martin.vcf         # Basic vCard (no phone number)
 │   ├── robots.txt                # Crawler rules
 │   └── CNAME                     # Custom domain
 ├── src/
 │   ├── pages/index.astro         # The card
+│   ├── pages/404.astro           # Not-found page
 │   └── styles/card.css           # All styles
 └── worker/
     ├── src/index.js              # Turnstile check + WhatsApp reveal
+    ├── package.json              # Wrangler scripts
     └── wrangler.toml             # Worker config and route
 ```
 
 ## 🚀 Getting started
 
-**Requirements:** Node.js 22+ and npm.
+**Requirements:** Node.js 22.23.4+ and npm.
 
 ```bash
 git clone https://github.com/fentonmartin/fentonmartin.github.io.git
@@ -112,29 +121,43 @@ Add these to a local `.env` file, or as **repository variables** under *Settings
 | `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key (public) |
 | `PUBLIC_REVEAL_ENDPOINT` | Worker URL, e.g. `https://reveal.fen.my.id` |
 
-### Worker (secrets)
+### Worker (runtime secrets)
 
-Set these with Wrangler. Never commit them.
+Set these once with Wrangler. They live in Cloudflare, never in the repo.
 
 | Secret | Description |
 | --- | --- |
 | `TURNSTILE_SECRET` | Turnstile secret key |
 | `WA_NUMBER` | WhatsApp number, digits only, with country code (e.g. `628…`) |
 
+### Worker deploy (GitHub secrets)
+
+Add these under *Settings → Secrets and variables → Actions → Secrets* so CI can deploy the Worker:
+
+| Secret | Description |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | API token with the *Edit Cloudflare Workers* template |
+| `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID |
+
+If they're missing, the Worker workflow skips the deploy with a warning instead of failing.
+
 ## 📦 Deployment
 
 ### Site
 
-Every push to `master` builds the site and deploys it to GitHub Pages automatically. You can also start it by hand from the **Actions** tab.
+Every push to `master` builds the site and deploys it to GitHub Pages. It also rebuilds every 1 January so the © year stays current. You can start it by hand from the **Actions** tab too.
 
 ### Worker
 
+Every push to `master` that touches `worker/` deploys the Worker automatically. To set the runtime secrets or deploy by hand:
+
 ```bash
 cd worker
+npm install
 npx wrangler login
 npx wrangler secret put TURNSTILE_SECRET
 npx wrangler secret put WA_NUMBER
-npx wrangler deploy
+npm run deploy
 ```
 
 The custom domain `reveal.fen.my.id` is set in `wrangler.toml`, and Cloudflare creates its DNS record automatically.
