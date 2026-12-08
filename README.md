@@ -1,19 +1,163 @@
+<div align="center">
+
+<img src="public/avatar.jpg" alt="Fenton Martin" width="112" height="112" style="border-radius: 50%;" />
+
 # Fenton Martin
 
-[![Website](https://img.shields.io/badge/website-fentonmartin.github.io-0b0b0b?style=flat-square)](https://fentonmartin.github.io/)
-[![GitHub Pages](https://img.shields.io/github/deployments/fentonmartin/fentonmartin.github.io/github-pages?label=pages&style=flat-square)](https://github.com/fentonmartin/fentonmartin.github.io/deployments)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-fentonmartin-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/fentonmartin)
-[![Jekyll](https://img.shields.io/badge/built%20with-Jekyll-CC0000?style=flat-square&logo=jekyll&logoColor=white)](https://jekyllrb.com/)
+**A digital business card you can flip, scan and save.**
 
-Personal website of Fenton Martin, Co-Founder & Chief Product Officer at Fayolex, based in Jakarta, Indonesia.
+[![Website](https://img.shields.io/badge/live-fen.my.id-0b0d10?style=flat-square&logo=googlechrome&logoColor=white)](https://fen.my.id)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/fentonmartin/fentonmartin.github.io/pages.yml?branch=master&label=deploy&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/fentonmartin/fentonmartin.github.io/actions/workflows/pages.yml)
+[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white)](https://workers.cloudflare.com)
+[![Turnstile](https://img.shields.io/badge/protected%20by-Turnstile-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://www.cloudflare.com/products/turnstile/)
 
-## Site
+[**Open the card →**](https://fen.my.id)
 
-- Live: https://fentonmartin.github.io/
-- Source: `index.md` (content), `_config.yml` (site settings)
-- Hosted with GitHub Pages from `master`.
+</div>
 
-## Contact
+---
 
-- LinkedIn: https://www.linkedin.com/in/fentonmartin
-- GitHub: https://github.com/fentonmartin
+## ✨ Features
+
+- 🪪 **Flip card.** Profile and contact links on the front, a QR code on the back.
+- 📱 **Full-screen QR.** Tap the code to show it full screen. The screen stays awake so someone can scan it.
+- 🌗 **Light and dark mode.** Follows your system by default and remembers your choice, with no flash on load.
+- 💾 **Save contact.** Download a vCard and add it to your phone in one tap.
+- 🔒 **Bot-protected WhatsApp.** The number is never in the page source. It's revealed only after an invisible [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) check passes.
+- 🕶️ **Private by design.** `noindex` everywhere, and AI crawlers are blocked in `robots.txt`.
+- ⚡ **Tiny and fast.** One static page with inlined CSS, self-hosted fonts and no framework JavaScript.
+
+## 🧭 How it works
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant V as Visitor
+    participant P as fen.my.id (GitHub Pages)
+    participant T as Cloudflare Turnstile
+    participant W as reveal.fen.my.id (Worker)
+
+    V->>P: Open the card
+    P-->>V: Static page (no phone number)
+    V->>T: Invisible challenge
+    T-->>V: Token
+    V->>W: POST { token }
+    W->>T: Verify token (secret key)
+    T-->>W: success
+    W-->>V: WhatsApp number + full vCard
+    Note over V: Cached on the device for 14 days
+```
+
+If the check fails, or the Worker isn't configured, the card still works. It just hides the WhatsApp button and offers the basic vCard without a phone number.
+
+## 🧱 Tech stack
+
+| Layer | Tool |
+| --- | --- |
+| Site | [Astro](https://astro.build) (static output) |
+| Fonts | [Inter](https://fontsource.org/fonts/inter) and [Plus Jakarta Sans](https://fontsource.org/fonts/plus-jakarta-sans) via Fontsource |
+| Hosting | GitHub Pages with the custom domain `fen.my.id` |
+| CI/CD | GitHub Actions |
+| Reveal API | Cloudflare Workers at `reveal.fen.my.id` |
+| Bot check | Cloudflare Turnstile (invisible) |
+
+## 📁 Project structure
+
+```text
+.
+├── .github/workflows/pages.yml   # Build and deploy to GitHub Pages
+├── public/
+│   ├── avatar.jpg                # Profile photo and favicon
+│   ├── fen-qr.png                # QR code for fen.my.id
+│   ├── fenton-martin.vcf         # Basic vCard (no phone number)
+│   ├── robots.txt                # Crawler rules
+│   └── CNAME                     # Custom domain
+├── src/
+│   ├── pages/index.astro         # The card
+│   └── styles/card.css           # All styles
+└── worker/
+    ├── src/index.js              # Turnstile check + WhatsApp reveal
+    └── wrangler.toml             # Worker config and route
+```
+
+## 🚀 Getting started
+
+**Requirements:** Node.js 22+ and npm.
+
+```bash
+git clone https://github.com/fentonmartin/fentonmartin.github.io.git
+cd fentonmartin.github.io
+npm install
+npm run dev        # http://localhost:4321
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the local dev server |
+| `npm run build` | Build the site into `dist/` |
+| `npm run preview` | Preview the production build |
+
+> [!NOTE]
+> The WhatsApp reveal stays off unless both environment variables below are set. The Worker also only accepts requests from `https://fen.my.id`, so the reveal won't work on `localhost`. Everything else will.
+
+## ⚙️ Configuration
+
+### Site (build time)
+
+Add these to a local `.env` file, or as **repository variables** under *Settings → Secrets and variables → Actions → Variables*:
+
+| Variable | Description |
+| --- | --- |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key (public) |
+| `PUBLIC_REVEAL_ENDPOINT` | Worker URL, e.g. `https://reveal.fen.my.id` |
+
+### Worker (secrets)
+
+Set these with Wrangler. Never commit them.
+
+| Secret | Description |
+| --- | --- |
+| `TURNSTILE_SECRET` | Turnstile secret key |
+| `WA_NUMBER` | WhatsApp number, digits only, with country code (e.g. `628…`) |
+
+## 📦 Deployment
+
+### Site
+
+Every push to `master` builds the site and deploys it to GitHub Pages automatically. You can also start it by hand from the **Actions** tab.
+
+### Worker
+
+```bash
+cd worker
+npx wrangler login
+npx wrangler secret put TURNSTILE_SECRET
+npx wrangler secret put WA_NUMBER
+npx wrangler deploy
+```
+
+The custom domain `reveal.fen.my.id` is set in `wrangler.toml`, and Cloudflare creates its DNS record automatically.
+
+## 🛠️ Maintenance
+
+> [!IMPORTANT]
+> When you change the WhatsApp number or the vCard details, bump `CACHE_VERSION` in `src/pages/index.astro` (e.g. `'v1'` → `'v2'`). Visitors who were verified before keep the old details cached for up to 14 days otherwise.
+
+- **Contact details** live in two places: `src/pages/index.astro` (the card) and `CARD` in `worker/src/index.js` (the full vCard). Also update `public/fenton-martin.vcf` (the basic vCard).
+- **QR code:** replace `public/fen-qr.png` if the domain ever changes.
+
+## 📬 Contact
+
+<p>
+  <a href="https://fen.my.id"><img src="https://img.shields.io/badge/Website-fen.my.id-0b0d10?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
+  <a href="https://www.linkedin.com/in/fentonmartin"><img src="https://img.shields.io/badge/LinkedIn-fentonmartin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://www.instagram.com/fenxm"><img src="https://img.shields.io/badge/Instagram-@fenxm-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
+  <a href="mailto:hi@fen.my.id"><img src="https://img.shields.io/badge/Email-hi@fen.my.id-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+</p>
+
+---
+
+<div align="center">
+<sub>© Fenton Martin. All rights reserved. Built with Astro and Cloudflare.</sub>
+</div>
