@@ -3,8 +3,13 @@
 //
 // Secrets: TURNSTILE_SECRET, WA_NUMBER (digits only, e.g. 628xxxxxxxxxx).
 // Allowed origin is hard-coded: keep it to the card domain.
+// Every path returns a JSON response with CORS headers; nothing is allowed to throw.
 
 const ALLOWED_ORIGIN = 'https://fen.my.id';
+const ALLOWED_HOSTNAME = 'fen.my.id';
+const MAX_BODY_BYTES = 4096;
+const MAX_TOKEN_LENGTH = 2048;
+const VERIFY_TIMEOUT_MS = 8000;
 
 const CARD = {
   full: 'Fenton Martin',
@@ -18,44 +23,84 @@ const CARD = {
 
 export default {
   async fetch(request, env) {
-    const origin = request.headers.get('Origin') || '';
     const cors = {
-      'Access-Control-Allow-Origin': origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN,
+      'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
       'Access-Control-Allow-Headers': 'content-type',
+      'Access-Control-Max-Age': '86400',
       'Cache-Control': 'no-store',
+      Vary: 'Origin',
     };
-    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (request.method !== 'POST' || origin !== ALLOWED_ORIGIN) {
-      return new Response('forbidden', { status: 403, headers: cors });
-    }
-
-    let token = '';
     try {
-      ({ token } = await request.json());
-    } catch {
-      return json({ error: 'bad request' }, 400, cors);
+      return await handle(request, env, cors);
+    } catch (err) {
+      console.error('unhandled', err && err.stack ? err.stack : err);
+      return json({ error: 'internal error' }, 500, cors);
     }
-    if (!token) return json({ error: 'missing token' }, 400, cors);
+  },
+};
 
-    const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+async function handle(request, env, cors) {
+  const origin = request.headers.get('Origin') || '';
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  if (request.method !== 'POST' || origin !== ALLOWED_ORIGIN) {
+    return json({ error: 'forbidden' }, 403, cors);
+  }
+  if (!env.TURNSTILE_SECRET) return json({ error: 'not configured' }, 503, cors);
+
+  const declared = Number(request.headers.get('content-length') || 0);
+  if (declared > MAX_BODY_BYTES) return json({ error: 'payload too large' }, 413, cors);
+
+  let body;
+  try {
+    const text = await request.text();
+    if (text.length > MAX_BODY_BYTES) return json({ error: 'payload too large' }, 413, cors);
+    body = JSON.parse(text);
+  } catch {
+    return json({ error: 'bad request' }, 400, cors);
+  }
+  const token = body && typeof body.token === 'string' ? body.token : '';
+  if (!token || token.length > MAX_TOKEN_LENGTH) return json({ error: 'missing token' }, 400, cors);
+
+  const result = await verifyTurnstile(token, env.TURNSTILE_SECRET, request.headers.get('CF-Connecting-IP'));
+  if (!result) return json({ error: 'verification unavailable' }, 502, cors);
+  if (result.success !== true) return json({ error: 'verification failed' }, 403, cors);
+  if (result.hostname && result.hostname !== ALLOWED_HOSTNAME) {
+    return json({ error: 'verification failed' }, 403, cors);
+  }
+
+  const num = String(env.WA_NUMBER || '').replace(/\D/g, '');
+  if (!num) return json({ error: 'not configured' }, 503, cors);
+
+  return json({ wa: num, vcard: buildVcard(num) }, 200, cors);
+}
+
+// Returns the siteverify result, or null if Cloudflare could not be reached or answered badly.
+async function verifyTurnstile(token, secret, ip) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), VERIFY_TIMEOUT_MS);
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        secret: env.TURNSTILE_SECRET,
+        secret,
         response: token,
-        remoteip: request.headers.get('CF-Connecting-IP') || undefined,
+        remoteip: ip || undefined,
+        idempotency_key: crypto.randomUUID(),
       }),
+      signal: controller.signal,
     });
-    const result = await verify.json();
-    if (!result.success) return json({ error: 'verification failed' }, 403, cors);
-
-    const num = String(env.WA_NUMBER || '').replace(/\D/g, '');
-    if (!num) return json({ error: 'not configured' }, 500, cors);
-
-    return json({ wa: num, vcard: buildVcard(num) }, 200, cors);
-  },
-};
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data && typeof data === 'object' ? data : null;
+  } catch (err) {
+    console.error('siteverify', err && err.message ? err.message : err);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 function buildVcard(num) {
   return [
