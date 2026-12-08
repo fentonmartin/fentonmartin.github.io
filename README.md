@@ -26,6 +26,8 @@
 - 💾 **Save contact.** Download a vCard and add it to your phone in one tap.
 - 🔒 **Bot-protected WhatsApp.** The number is never in the page source. It's revealed only after an invisible [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) check passes.
 - 🕶️ **Private by design.** `noindex` everywhere, and AI crawlers are blocked in `robots.txt`.
+- 🛡️ **Locked down.** A strict Content-Security-Policy only allows the site's own code, Turnstile and the reveal Worker.
+- ♿ **Accessible.** Keyboard and screen-reader friendly, and respects reduced-motion settings.
 - ⚡ **Tiny and fast.** One static page with inlined CSS, self-hosted fonts and no framework JavaScript.
 
 ## 🧭 How it works
@@ -69,35 +71,47 @@ If the check fails, or the Worker isn't configured, the card still works. It jus
 ├── .github/
 │   ├── dependabot.yml            # Weekly npm and monthly Actions updates
 │   └── workflows/
+│       ├── ci.yml                # Build site + test Worker on pull requests
 │       ├── pages.yml             # Build and deploy the site to GitHub Pages
-│       └── worker.yml            # Deploy the Worker to Cloudflare
+│       └── worker.yml            # Test and deploy the Worker to Cloudflare
+├── shared/
+│   └── card.js                   # Contact details + vCard builder (used by site and Worker)
 ├── public/
 │   ├── avatar.jpg                # Profile photo
 │   ├── favicon.ico / .png        # Browser icons
 │   ├── apple-touch-icon.png      # iOS home-screen icon
 │   ├── og.png                    # Link-preview image (1200×630)
 │   ├── fen-qr.png                # QR code for fen.my.id
-│   ├── fenton-martin.vcf         # Basic vCard (no phone number)
 │   ├── robots.txt                # Crawler rules
 │   └── CNAME                     # Custom domain
 ├── src/
-│   ├── pages/index.astro         # The card
-│   ├── pages/404.astro           # Not-found page
+│   ├── pages/
+│   │   ├── index.astro           # The card
+│   │   ├── 404.astro             # Not-found page
+│   │   └── fenton-martin.vcf.js  # Basic vCard (no phone), generated at build
+│   ├── scripts/
+│   │   ├── theme.js              # Pre-paint theme script (hashed for the CSP)
+│   │   ├── card.js               # Flip, theme toggle, full-screen QR
+│   │   └── reveal.js             # Turnstile + WhatsApp reveal
 │   └── styles/card.css           # All styles
-└── worker/
-    ├── src/index.js              # Turnstile check + WhatsApp reveal
-    ├── package.json              # Wrangler scripts
-    └── wrangler.toml             # Worker config and route
+├── worker/
+│   ├── src/index.js              # Turnstile check + WhatsApp reveal API
+│   ├── test/index.test.js        # Worker tests (node:test)
+│   ├── package.json              # Wrangler scripts
+│   └── wrangler.toml             # Worker config, route and logs
+└── .nvmrc                        # Node version for local and CI
 ```
 
 ## 🚀 Getting started
 
-**Requirements:** Node.js 22.23.4+ and npm.
+**Requirements:** Node.js 22.23.4+ (see `.nvmrc`) and npm.
 
 ```bash
 git clone https://github.com/fentonmartin/fentonmartin.github.io.git
 cd fentonmartin.github.io
+nvm use            # optional, picks the Node version from .nvmrc
 npm install
+npm install --prefix worker
 npm run dev        # http://localhost:4321
 ```
 
@@ -106,9 +120,12 @@ npm run dev        # http://localhost:4321
 | `npm run dev` | Start the local dev server |
 | `npm run build` | Build the site into `dist/` |
 | `npm run preview` | Preview the production build |
+| `npm test` | Run the Worker tests |
 
 > [!NOTE]
 > The WhatsApp reveal stays off unless both environment variables below are set. The Worker also only accepts requests from `https://fen.my.id`, so the reveal won't work on `localhost`. Everything else will.
+>
+> The Content-Security-Policy is only added in `npm run build` output, not in `npm run dev`. Use `npm run build && npm run preview` to test it.
 
 ## ⚙️ Configuration
 
@@ -149,7 +166,7 @@ Every push to `master` builds the site and deploys it to GitHub Pages. It also r
 
 ### Worker
 
-Every push to `master` that touches `worker/` deploys the Worker automatically. To set the runtime secrets or deploy by hand:
+Every push to `master` that touches `worker/` or `shared/` runs the tests and then deploys the Worker. Pull requests are checked by the **CI** workflow (site build, Worker tests and a dry-run deploy) before merging. To set the runtime secrets or deploy by hand:
 
 ```bash
 cd worker
@@ -160,15 +177,20 @@ npx wrangler secret put WA_NUMBER
 npm run deploy
 ```
 
-The custom domain `reveal.fen.my.id` is set in `wrangler.toml`, and Cloudflare creates its DNS record automatically.
+The custom domain `reveal.fen.my.id` is set in `wrangler.toml`, and Cloudflare creates its DNS record automatically. Logs are visible in the Cloudflare dashboard under *Workers → fentonmartin-wa-reveal → Observability*, or live with `npm run tail` inside `worker/`.
+
+> [!TIP]
+> Turnstile's invisible mode is chosen on the widget in the Cloudflare dashboard (*Widget mode: Invisible*), not in the code.
 
 ## 🛠️ Maintenance
 
 > [!IMPORTANT]
-> When you change the WhatsApp number or the vCard details, bump `CACHE_VERSION` in `src/pages/index.astro` (e.g. `'v1'` → `'v2'`). Visitors who were verified before keep the old details cached for up to 14 days otherwise.
+> When you change the WhatsApp number or the vCard details, bump `CACHE_VERSION` in `src/scripts/reveal.js` (e.g. `'v1'` → `'v2'`). Visitors who were verified before keep the old details cached for up to 14 days otherwise.
 
-- **Contact details** live in two places: `src/pages/index.astro` (the card) and `CARD` in `worker/src/index.js` (the full vCard). Also update `public/fenton-martin.vcf` (the basic vCard).
+- **Contact details** live in one place: `shared/card.js`. The card, the basic vCard and the Worker's full vCard all read from it. A push deploys both the site and the Worker.
+- **WhatsApp number:** only in the Worker secret (`npx wrangler secret put WA_NUMBER`).
 - **QR code:** replace `public/fen-qr.png` if the domain ever changes.
+- **New external scripts or APIs:** add their origin to the CSP in `astro.config.mjs`, or the browser will block them.
 
 ## 📬 Contact
 
