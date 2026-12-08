@@ -5,21 +5,13 @@
 // Allowed origin is hard-coded: keep it to the card domain.
 // Every path returns a JSON response with CORS headers; nothing is allowed to throw.
 
-const ALLOWED_ORIGIN = 'https://fen.my.id';
-const ALLOWED_HOSTNAME = 'fen.my.id';
+import { CARD, buildVcard } from '../../shared/card.js';
+
+const ALLOWED_ORIGIN = `https://${CARD.domain}`;
+const ALLOWED_HOSTNAME = CARD.domain;
 const MAX_BODY_BYTES = 4096;
 const MAX_TOKEN_LENGTH = 2048;
 const VERIFY_TIMEOUT_MS = 8000;
-
-const CARD = {
-  full: 'Fenton Martin',
-  title: 'Entrepreneur',
-  email: 'hi@fen.my.id',
-  site: 'https://fen.my.id/',
-  linkedin: 'https://www.linkedin.com/in/fentonmartin',
-  github: 'https://github.com/fentonmartin',
-  instagram: 'https://www.instagram.com/fenxm',
-};
 
 export default {
   async fetch(request, env) {
@@ -100,25 +92,6 @@ async function verifyTurnstile(token, secret, ip) {
   } finally {
     clearTimeout(timer);
   }
-}
-
-function buildVcard(num) {
-  return [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    'N:Martin;Fenton;;;',
-    `FN:${CARD.full}`,
-    `TITLE:${CARD.title}`,
-    `EMAIL;TYPE=INTERNET:${CARD.email}`,
-    `TEL;TYPE=CELL,VOICE:+${num}`,
-    `IMPP;X-SERVICE-TYPE=WhatsApp:https://wa.me/${num}`,
-    `URL:${CARD.site}`,
-    `URL;TYPE=LinkedIn:${CARD.linkedin}`,
-    `URL;TYPE=GitHub:${CARD.github}`,
-    `URL;TYPE=Instagram:${CARD.instagram}`,
-    'END:VCARD',
-    '',
-  ].join('\r\n');
 }
 
 function json(body, status, headers) {
