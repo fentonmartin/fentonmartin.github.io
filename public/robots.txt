@@ -5,6 +5,17 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+# Link-preview bots (WhatsApp, Telegram, LinkedIn, X, Slack, Discord): fetch only to draw the share card.
+User-agent: facebookexternalhit
+User-agent: WhatsApp
+User-agent: TelegramBot
+User-agent: LinkedInBot
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+Allow: /
+
 User-agent: *
 Disallow: /
 

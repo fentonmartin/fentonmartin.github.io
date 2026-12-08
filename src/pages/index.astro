@@ -12,6 +12,10 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const revealEndpoint = import.meta.env.PUBLIC_REVEAL_ENDPOINT ?? '';
 const revealReady = Boolean(turnstileKey && revealEndpoint);
 
+const siteUrl = new URL('/', Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+const description = 'Fenton Martin, entrepreneur. Connect on WhatsApp, LinkedIn, Instagram, GitHub or email.';
+
 ---
 <!doctype html>
 <html lang="en">
@@ -22,21 +26,40 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noimageai, noai" />
     <meta name="googlebot" content="noindex, nofollow, nosnippet" />
     <meta name="bingbot" content="noindex, nofollow, nosnippet" />
-    <link rel="icon" href="/avatar.jpg" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={siteUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:site_name" content="Fenton Martin" />
     <meta property="og:title" content="Fenton Martin" />
-    <meta property="og:description" content="Entrepreneur." />
-    <meta property="og:image" content="https://fen.my.id/avatar.jpg" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fenton Martin, Entrepreneur. fen.my.id" />
+    <meta property="profile:first_name" content="Fenton" />
+    <meta property="profile:last_name" content="Martin" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fenton Martin" />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#0b0d10" />
     <!-- Apply saved theme before paint (same approach as berani-co-id). Default follows the system. -->
     <script is:inline>
       (function () {
+        var t = 'dark';
         try {
-          var t = localStorage.getItem('fen-theme');
+          t = localStorage.getItem('fen-theme');
           if (t !== 'light' && t !== 'dark') {
             t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           }
-          document.documentElement.classList.add(t);
-        } catch (e) {}
+        } catch (e) { t = 'dark'; }
+        document.documentElement.classList.add(t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#9aa3b0' : '#0b0d10');
       })();
     </script>
     {revealReady && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
@@ -89,7 +112,7 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
         </section>
 
         <!-- BACK: QR only. "Scan QR" above, URL below. Corner buttons flip with the card. -->
-        <section class="face back glass" aria-label="QR code for fen.my.id">
+        <section class="face back glass" aria-label="QR code for fen.my.id" inert aria-hidden="true">
           <button class="corner qr-top" type="button" data-flip aria-expanded="true" aria-label="Back to profile" title="Back">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M17 17h3v4" stroke-linecap="round"/></svg>
           </button>
@@ -130,10 +153,18 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
           var send = document.getElementById('wa-send');
           var save = document.getElementById('save-contact');
 
+          if (!host || !send || !save) return;
+
+          // Anything that fails here leaves the basic card as it is: no WhatsApp button, plain vCard.
+          function valid(d) {
+            return Boolean(d && typeof d.wa === 'string' && /^\d{6,15}$/.test(d.wa) &&
+              typeof d.vcard === 'string' && d.vcard.indexOf('BEGIN:VCARD') === 0);
+          }
           function readCache() {
             try {
               var v = JSON.parse(localStorage.getItem(KEY) || 'null');
-              if (v && v.wa && v.vcard && v.exp > Date.now()) return v;
+              if (valid(v) && typeof v.exp === 'number' && v.exp > Date.now()) return v;
+              localStorage.removeItem(KEY);
             } catch (e) {}
             return null;
           }
@@ -143,42 +174,55 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
             } catch (e) {}
           }
           function apply(d) {
+            try {
+              save.href = URL.createObjectURL(new Blob([d.vcard], { type: 'text/vcard' }));
+            } catch (e) {}
             send.href = 'https://wa.me/' + d.wa;
             send.hidden = false;
-            save.href = URL.createObjectURL(new Blob([d.vcard], { type: 'text/vcard' }));
           }
           function onToken(token) {
+            if (typeof fetch !== 'function') return;
+            var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+            var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
             fetch(revealEndpoint, {
               method: 'POST',
               headers: { 'content-type': 'application/json' },
               body: JSON.stringify({ token: token }),
+              signal: ctrl ? ctrl.signal : undefined,
             })
               .then(function (r) { return r.ok ? r.json() : null; })
               .then(function (d) {
-                if (!d || !d.wa) return; // negative or error: show nothing extra
+                if (!valid(d)) return; // negative or error: show nothing extra
                 writeCache(d);
                 apply(d);
               })
-              .catch(function () {});
+              .catch(function () {})
+              .then(function () { if (timer) clearTimeout(timer); });
           }
           var retried = false;
+          var widget = null;
+          function retry() {
+            if (retried) return;
+            retried = true;
+            setTimeout(function () {
+              try { window.turnstile.reset(widget); window.turnstile.execute(widget); } catch (e) {}
+            }, 3000);
+          }
           function run() {
-            window.turnstile.render(host, {
-              sitekey: turnstileKey,
-              size: 'invisible',
-              callback: onToken,
-              // widget failed to load or was rejected: try once more after a short pause
-              'error-callback': function () {
-                if (retried) return;
-                retried = true;
-                setTimeout(function () { window.turnstile.reset(host); window.turnstile.execute(host); }, 3000);
-              },
-              'expired-callback': function () {},
-            });
-            window.turnstile.execute(host);
+            try {
+              widget = window.turnstile.render(host, {
+                sitekey: turnstileKey,
+                size: 'invisible',
+                callback: onToken,
+                // widget failed to load or was rejected: try once more after a short pause
+                'error-callback': function () { retry(); return true; },
+                'expired-callback': function () {},
+              });
+              window.turnstile.execute(widget);
+            } catch (e) {}
           }
           function waitForApi(tries) {
-            if (window.turnstile) { run(); return; }
+            if (window.turnstile && typeof window.turnstile.render === 'function') { run(); return; }
             if (tries > 100) return; // give up after ~15s
             setTimeout(function () { waitForApi(tries + 1); }, 150);
           }
@@ -203,9 +247,18 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
         var lock = null;
 
         // ---- flip front <-> back (corner buttons on each face flip with the card) ----
+        // The face turned away is inert: not focusable, not read by screen readers.
+        var front = flipper.querySelector('.front');
+        var back = flipper.querySelector('.back');
         function setFlipped(on) {
           flipper.classList.toggle('is-flipped', on);
           flipBtns.forEach(function (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+          front.inert = on;
+          back.inert = !on;
+          front.setAttribute('aria-hidden', on ? 'true' : 'false');
+          back.setAttribute('aria-hidden', on ? 'false' : 'true');
+          var target = (on ? back : front).querySelector('[data-flip]');
+          if (target && document.activeElement && document.activeElement.hasAttribute('data-flip')) target.focus();
         }
         flipBtns.forEach(function (b) {
           b.addEventListener('click', function () {
@@ -214,9 +267,11 @@ const revealReady = Boolean(turnstileKey && revealEndpoint);
         });
 
         // ---- theme (both faces) ----
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
         function syncTheme() {
           var light = root.classList.contains('light');
           themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', light ? 'true' : 'false'); });
+          if (themeMeta) themeMeta.setAttribute('content', light ? '#9aa3b0' : '#0b0d10');
         }
         themeBtns.forEach(function (b) {
           b.addEventListener('click', function () {

@@ -222,3 +222,21 @@ html.fs-open, html.fs-open body { overflow: hidden; }
 .icon-btn:hover { background: var(--glass-shine); }
 .corner:hover { background: var(--glass-shine); }
 .wa-send:hover { background: var(--ink); }
+
+/* ---- reduced motion: swap faces instantly, no lift on hover ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .icon-btn:hover, .corner:hover, .wa-send:hover, .qr-tap:hover .qr-frame { transform: none; }
+}
+
+/* ---- 404 page ---- */
+.notfound { max-width: 420px; }
+.notfound .code {
+  margin: 0; font-family: var(--font-brand); font-weight: 700;
+  font-size: 4rem; line-height: 1; letter-spacing: -0.04em;
+}
+.notfound .home { margin-top: 28px; }
