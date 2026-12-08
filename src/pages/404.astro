@@ -4,32 +4,21 @@ import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import '../styles/card.css';
+import { CARD } from '../../shared/card.js';
+import { themeScript, THEME_COLORS } from '../scripts/theme.js';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Page not found · Fenton Martin</title>
+    <title>Page not found · {CARD.full}</title>
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noimageai, noai" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0b0d10" />
-    <script is:inline>
-      (function () {
-        var t = 'dark';
-        try {
-          t = localStorage.getItem('fen-theme');
-          if (t !== 'light' && t !== 'dark') {
-            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          }
-        } catch (e) { t = 'dark'; }
-        document.documentElement.classList.add(t);
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', t === 'light' ? '#9aa3b0' : '#0b0d10');
-      })();
-    </script>
+    <meta name="theme-color" content={THEME_COLORS.dark} />
+    <script is:inline set:html={themeScript} />
   </head>
   <body>
     <div class="backdrop" aria-hidden="true"></div>
@@ -39,7 +28,7 @@ import '../styles/card.css';
       <p class="loc">This page doesn't exist. The card is one tap away.</p>
       <a class="wa-send home" href="/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        <span>Back to fen.my.id</span>
+        <span>Back to {CARD.domain}</span>
       </a>
     </main>
   </body>
