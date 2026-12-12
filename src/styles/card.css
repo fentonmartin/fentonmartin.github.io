@@ -7,7 +7,7 @@
 }
 :root.dark {
   color-scheme: dark;
-  --bg: #0b0d10;
+  --bg: #161a20;
   --ink: #f5f5f7;
   --soft: #d1d1d6;
   --muted: #8e8e93;
@@ -21,7 +21,7 @@
 }
 :root.light {
   color-scheme: light;
-  --bg: #9aa3b0;
+  --bg: #f4f5f7;
   --ink: #111113;
   --soft: #2c2c2e;
   --muted: #6e6e73;
@@ -29,9 +29,9 @@
   --glass-edge: rgba(255, 255, 255, 0.9);
   --glass-shine: rgba(255, 255, 255, 0.8);
   --icon-bg: rgba(255, 255, 255, 0.6);
-  --blob-a: #d9dee6;
-  --blob-b: #6f7987;
-  --blob-c: #b4bcc8;
+  --blob-a: #ffffff;
+  --blob-b: #d5dae2;
+  --blob-c: #e6e9ee;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
@@ -236,3 +236,7 @@ html.fs-open, html.fs-open body { overflow: hidden; }
   font-size: 4rem; line-height: 1; letter-spacing: -0.04em;
 }
 .notfound .home { margin-top: 28px; }
+
+/* ---- shared button shadow (same token as the tools) ---- */
+:root.dark { --btn-shadow: 0 8px 18px -6px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.2); }
+:root.light { --btn-shadow: 0 8px 18px -6px rgba(0,0,0,.32), 0 2px 4px rgba(0,0,0,.12); }
