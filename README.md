@@ -196,9 +196,6 @@ The custom domain `reveal.fen.my.id` is set in `wrangler.toml`, and Cloudflare c
 
 <p>
   <a href="https://fen.my.id"><img src="https://img.shields.io/badge/Website-fen.my.id-0b0d10?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
-  <a href="https://www.linkedin.com/in/fentonmartin"><img src="https://img.shields.io/badge/LinkedIn-fentonmartin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://www.instagram.com/fenxm"><img src="https://img.shields.io/badge/Instagram-@fenxm-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
-  <a href="mailto:hi@fen.my.id"><img src="https://img.shields.io/badge/Email-hi@fen.my.id-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
 ---
