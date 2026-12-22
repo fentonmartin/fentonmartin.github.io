@@ -13,8 +13,8 @@
     "test": "npm test --prefix worker"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.2.8",
-    "@fontsource/plus-jakarta-sans": "^5.2.8",
-    "astro": "^7.4.14"
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "astro": "^7.5.2"
   }
 }
