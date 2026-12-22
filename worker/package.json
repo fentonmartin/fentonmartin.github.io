@@ -13,7 +13,7 @@
     "test": "node --test"
   },
   "devDependencies": {
-    "wrangler": "^4.171.1"
+    "wrangler": "^4.176.0"
   },
   "dependencies": {
     "fentonmartin-card": "file:.."
