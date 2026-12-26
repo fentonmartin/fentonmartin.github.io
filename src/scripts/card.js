@@ -95,3 +95,8 @@ document.querySelectorAll('[data-scroll]').forEach((b) => {
     linksEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
+
+// ---- PWA: service worker makes the card installable and usable offline ----
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+}

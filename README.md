@@ -81,6 +81,9 @@ If the check fails, or the Worker isn't configured, the card still works. It jus
 │   ├── fen-logo-light.jpeg       # Logo, white background (shown in dark mode)
 │   ├── favicon.ico / .png        # Browser icons
 │   ├── apple-touch-icon.png      # iOS home-screen icon
+│   ├── manifest.webmanifest      # PWA manifest (app name: fen.my.id)
+│   ├── sw.js                     # Service worker (network first, offline fallback)
+│   ├── icon-192.png / icon-512.png  # PWA icons (dark logo)
 │   ├── og.png                    # Link-preview image (1200×630)
 │   ├── fen-my-id.jpeg            # QR code for fen.my.id
 │   ├── robots.txt                # Crawler rules
