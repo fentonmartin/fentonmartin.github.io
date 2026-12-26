@@ -321,8 +321,16 @@ body.has-pages { display: block; padding: 0; place-items: initial; }
 .view-head { margin-bottom: 18px; }
 .view-title { margin: 0; text-align: center; font-family: var(--font-brand); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
 /* Only when a category has too many links for the screen (set by card.js): scroll inside the card. */
-.view .links-body.is-scroll { max-height: calc(100dvh - 360px); overflow-y: auto; padding: 4px 6px 8px; margin: -4px -6px -8px; scrollbar-width: none; }
+.view .links-body.is-scroll { max-height: calc(100dvh - 360px); overflow-y: auto; padding: 8px 20px 26px; margin: -8px -20px -26px; /* room so the pill shadows are not cut off */ scrollbar-width: none; }
 .view .links-body.is-scroll::-webkit-scrollbar { display: none; }
+.view .links-body.is-scroll {
+  overscroll-behavior: contain; /* reaching the end never flips the page underneath */
+  --ft: 0px; --fb: 0px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%);
+}
+.view .links-body.is-scroll[data-top] { --ft: 26px; }
+.view .links-body.is-scroll[data-bottom] { --fb: 26px; }
 @media (prefers-reduced-motion: reduce) { .view { transition-duration: 0.01ms !important; } }
 
 /* ---- QR button turns into Back on the links card (same button, same spot) ---- */
@@ -348,4 +356,13 @@ body.has-pages { display: block; padding: 0; place-items: initial; }
 .view.is-active { transition-delay: 0s; }
 @media (prefers-reduced-motion: reduce) {
   .icon-btn:active, .corner:active, .scroll-btn:active, .wa-send:active, .qr-tap:active { transform: none; }
+}
+
+/* ---- link buttons (categories + links) use the opposite colours of "Send WhatsApp":
+        dark mode -> glass tone of the card behind it (same as the round buttons), light mode -> white button. Send WhatsApp itself is unchanged. ---- */
+:root.dark { --pill-bg: var(--icon-bg); --pill-edge: var(--glass-edge); }
+:root.light { --pill-bg: #ffffff; --pill-edge: rgba(17, 17, 19, 0.1); }
+.wa-send.link-pill,
+.wa-send.link-pill:hover {
+  background: var(--pill-bg); color: var(--ink); border-color: var(--pill-edge);
 }

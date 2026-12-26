@@ -123,16 +123,26 @@ if (views.length) {
     }
     return target;
   };
-  // Too many links for the screen: let that list scroll inside the card instead of growing the card.
+  // Too many links for the screen: the list scrolls inside the card (title, Back and footer stay put).
+  // Soft fades at the top/bottom edge show that there is more to scroll.
+  const CHROME = 360; // card padding + title + footer + page margins, in px
+  const edges = (b) => {
+    b.toggleAttribute('data-top', b.scrollTop > 2);
+    b.toggleAttribute('data-bottom', b.scrollTop + b.clientHeight < b.scrollHeight - 2);
+  };
   const fit = () => document.querySelectorAll('.view .links-body').forEach((b) => {
     b.classList.remove('is-scroll');
-    if (b.scrollHeight > window.innerHeight - 360) b.classList.add('is-scroll');
+    b.removeAttribute('data-top'); b.removeAttribute('data-bottom');
+    if (b.scrollHeight > window.innerHeight - CHROME) { b.classList.add('is-scroll'); edges(b); }
   });
+  document.querySelectorAll('.view .links-body').forEach((b) => b.addEventListener('scroll', () => edges(b), { passive: true }));
   fit();
   window.addEventListener('resize', fit);
   document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => {
     history.pushState({ v: 1 }, '', '#' + b.dataset.open);
     show(b.dataset.open);
+    const list = document.querySelector('.view.is-active .links-body');
+    if (list) { list.scrollTop = 0; edges(list); }
   }));
   document.addEventListener('cat-back', () => {
     if (history.state && history.state.v) history.back();
