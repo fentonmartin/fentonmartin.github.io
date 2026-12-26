@@ -141,7 +141,8 @@ const description = `${CARD.full}, ${CARD.title.toLowerCase()}. Connect on Whats
         <div class="flipper">
           <section class="face front glass links-card" aria-label="Links">
             <button class="corner qr-top" type="button" data-flip aria-expanded="false" aria-label="Show QR code" title="QR code">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M17 17h3v4" stroke-linecap="round"/></svg>
+              <svg class="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M17 17h3v4" stroke-linecap="round"/></svg>
+              <svg class="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
             </button>
             <button class="corner theme-corner" type="button" data-theme-toggle aria-label="Switch light or dark mode" title="Light / dark">
               <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -159,9 +160,6 @@ const description = `${CARD.full}, ${CARD.title.toLowerCase()}. Connect on Whats
                 {LINK_CATEGORIES.map((c) => (
                   <div class="view" data-view={c.id} inert aria-hidden="true">
                     <div class="view-head">
-                      <button class="scroll-btn back-btn" type="button" data-back aria-label="Back to categories" title="Back">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
-                      </button>
                       <h2 class="view-title">{c.name}</h2>
                     </div>
                     <div class="links-body">

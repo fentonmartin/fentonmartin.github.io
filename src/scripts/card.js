@@ -26,7 +26,11 @@ document.querySelectorAll('.flipper').forEach((flipper) => {
     const target = (on ? back : front).querySelector('[data-flip]');
     if (target && document.activeElement && document.activeElement.hasAttribute('data-flip')) target.focus();
   };
-  btns.forEach((b) => b.addEventListener('click', () => setFlipped(!flipper.classList.contains('is-flipped'))));
+  btns.forEach((b) => b.addEventListener('click', () => {
+    // On the links card, while a category is open, the QR button acts as Back (same spot, same button).
+    if (b.closest('[data-cat-open]')) { document.dispatchEvent(new CustomEvent('cat-back')); return; }
+    setFlipped(!flipper.classList.contains('is-flipped'));
+  }));
 });
 
 // ---- theme (both faces) ----
@@ -108,6 +112,15 @@ if (views.length) {
       v.inert = !on;
       v.setAttribute('aria-hidden', on ? 'false' : 'true');
     });
+    // QR button <-> Back button on the links card
+    const card = document.querySelector('.links-card');
+    const qrBtn = card && card.querySelector('.qr-top');
+    if (card && qrBtn) {
+      const open = target !== 'home';
+      if (open) card.setAttribute('data-cat-open', ''); else card.removeAttribute('data-cat-open');
+      qrBtn.setAttribute('aria-label', open ? 'Back to categories' : 'Show QR code');
+      qrBtn.setAttribute('title', open ? 'Back' : 'QR code');
+    }
     return target;
   };
   // Too many links for the screen: let that list scroll inside the card instead of growing the card.
@@ -121,13 +134,20 @@ if (views.length) {
     history.pushState({ v: 1 }, '', '#' + b.dataset.open);
     show(b.dataset.open);
   }));
-  document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => {
+  document.addEventListener('cat-back', () => {
     if (history.state && history.state.v) history.back();
     else { history.replaceState(null, '', location.pathname); show('home'); }
-  }));
+  });
   window.addEventListener('popstate', () => show(location.hash.slice(1)));
   // Opened with #category: jump straight to the links screen.
   if (location.hash.length > 1 && show(location.hash.slice(1)) !== 'home' && linksEl && scroller) scroller.scrollTop = linksEl.offsetTop;
+}
+
+// ---- tactile feedback: a short buzz on press where the device supports it ----
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && navigator.vibrate) {
+  document.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.icon-btn, .corner, .wa-send, .scroll-btn, .qr-tap')) navigator.vibrate(8);
+  }, { passive: true });
 }
 
 // ---- PWA: service worker makes the card installable and usable offline ----
