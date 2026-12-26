@@ -75,7 +75,8 @@ If the check fails, or the Worker isn't configured, the card still works. It jus
 │       ├── pages.yml             # Build and deploy the site to GitHub Pages
 │       └── worker.yml            # Test and deploy the Worker to Cloudflare
 ├── shared/
-│   └── card.js                   # Contact details + vCard builder (used by site and Worker)
+│   ├── card.js                   # Contact details + vCard builder (used by site and Worker)
+│   └── links.js                  # Categories and links on the second screen (sorted A-Z)
 ├── public/
 │   ├── fen-logo-dark.jpeg        # Logo, black background (favicon source, shown in light mode)
 │   ├── fen-logo-light.jpeg       # Logo, white background (shown in dark mode)

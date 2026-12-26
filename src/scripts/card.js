@@ -96,6 +96,40 @@ document.querySelectorAll('[data-scroll]').forEach((b) => {
   });
 });
 
+// ---- categories -> links (same card, slides sideways; browser Back returns to categories) ----
+const views = [...document.querySelectorAll('[data-view]')];
+if (views.length) {
+  const show = (id) => {
+    const target = views.some((v) => v.dataset.view === id) ? id : 'home';
+    views.forEach((v) => {
+      const on = v.dataset.view === target;
+      v.classList.toggle('is-active', on);
+      v.classList.toggle('is-left', !on && v.dataset.view === 'home');
+      v.inert = !on;
+      v.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    return target;
+  };
+  // Too many links for the screen: let that list scroll inside the card instead of growing the card.
+  const fit = () => document.querySelectorAll('.view .links-body').forEach((b) => {
+    b.classList.remove('is-scroll');
+    if (b.scrollHeight > window.innerHeight - 360) b.classList.add('is-scroll');
+  });
+  fit();
+  window.addEventListener('resize', fit);
+  document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => {
+    history.pushState({ v: 1 }, '', '#' + b.dataset.open);
+    show(b.dataset.open);
+  }));
+  document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => {
+    if (history.state && history.state.v) history.back();
+    else { history.replaceState(null, '', location.pathname); show('home'); }
+  }));
+  window.addEventListener('popstate', () => show(location.hash.slice(1)));
+  // Opened with #category: jump straight to the links screen.
+  if (location.hash.length > 1 && show(location.hash.slice(1)) !== 'home' && linksEl && scroller) scroller.scrollTop = linksEl.offsetTop;
+}
+
 // ---- PWA: service worker makes the card installable and usable offline ----
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });

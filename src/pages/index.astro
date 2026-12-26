@@ -7,7 +7,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '../styles/card.css';
 import { CARD } from '../../shared/card.js';
-import { LINK_GROUPS } from '../../shared/links.js';
+import { LINK_CATEGORIES } from '../../shared/links.js';
 import { themeScript, THEME_COLORS } from '../scripts/theme.js';
 
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
@@ -148,19 +148,33 @@ const description = `${CARD.full}, ${CARD.title.toLowerCase()}. Connect on Whats
               <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
             </button>
             <div class="links-front">
-            <div class="links-body">
-              {LINK_GROUPS.map((group, i) => (
-                <>
-                  {i > 0 && <hr class="links-sep" />}
-                  {group.map((l) => (
-                    <a class="wa-send link-pill" href={l.url} target="_blank" rel="noopener">
-                      <span class={`pill-ico${l.full ? ' is-full' : ''}`} aria-hidden="true"><img src={l.icon} alt="" width="26" height="26" loading="eager" decoding="async" /></span>
-                      <span>{l.name}</span>
-                    </a>
-                  ))}
-                </>
-              ))}
-            </div>
+              <div class="views" data-views>
+                <div class="view is-active" data-view="home">
+                  <div class="links-body">
+                    {LINK_CATEGORIES.map((c) => (
+                      <button class="wa-send link-pill cat-pill" type="button" data-open={c.id}><span>{c.name}</span></button>
+                    ))}
+                  </div>
+                </div>
+                {LINK_CATEGORIES.map((c) => (
+                  <div class="view" data-view={c.id} inert aria-hidden="true">
+                    <div class="view-head">
+                      <button class="scroll-btn back-btn" type="button" data-back aria-label="Back to categories" title="Back">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                      </button>
+                      <h2 class="view-title">{c.name}</h2>
+                    </div>
+                    <div class="links-body">
+                      {c.links.map((l) => (
+                        <a class="wa-send link-pill" href={l.url} {...(l.external === false ? {} : { target: '_blank', rel: 'noopener' })}>
+                          <span class={`pill-ico${l.full ? ' is-full' : ''}`} aria-hidden="true"><img src={l.icon} alt="" width="26" height="26" loading="eager" decoding="async" /></span>
+                          <span>{l.name}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
             <footer class="foot">© {new Date().getFullYear()} {CARD.full}</footer>
           </section>
