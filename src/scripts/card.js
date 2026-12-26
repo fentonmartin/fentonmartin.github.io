@@ -2,8 +2,6 @@
 import { THEME_COLORS } from './theme.js';
 
 const root = document.documentElement;
-const flipper = document.getElementById('flipper');
-const flipBtns = document.querySelectorAll('[data-flip]');
 const themeBtns = document.querySelectorAll('[data-theme-toggle]');
 const fs = document.getElementById('qr-fs');
 const fsClose = document.getElementById('qr-fs-close');
@@ -12,14 +10,15 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 let lastFocus = null;
 let lock = null;
 
-// ---- flip front <-> back (corner buttons on each face flip with the card) ----
+// ---- flip front <-> back (each card has its own flipper; corner buttons flip with the card) ----
 // The face turned away is inert: not focusable, not read by screen readers.
-if (flipper) {
+document.querySelectorAll('.flipper').forEach((flipper) => {
   const front = flipper.querySelector('.front');
   const back = flipper.querySelector('.back');
+  const btns = flipper.querySelectorAll('[data-flip]');
   const setFlipped = (on) => {
     flipper.classList.toggle('is-flipped', on);
-    flipBtns.forEach((b) => b.setAttribute('aria-expanded', on ? 'true' : 'false'));
+    btns.forEach((b) => b.setAttribute('aria-expanded', on ? 'true' : 'false'));
     front.inert = on;
     back.inert = !on;
     front.setAttribute('aria-hidden', on ? 'true' : 'false');
@@ -27,8 +26,8 @@ if (flipper) {
     const target = (on ? back : front).querySelector('[data-flip]');
     if (target && document.activeElement && document.activeElement.hasAttribute('data-flip')) target.focus();
   };
-  flipBtns.forEach((b) => b.addEventListener('click', () => setFlipped(!flipper.classList.contains('is-flipped'))));
-}
+  btns.forEach((b) => b.addEventListener('click', () => setFlipped(!flipper.classList.contains('is-flipped'))));
+});
 
 // ---- theme (both faces) ----
 const syncTheme = () => {
@@ -87,3 +86,12 @@ if (fs && fsClose) {
   document.addEventListener('fullscreenchange', onFsChange);
   document.addEventListener('webkitfullscreenchange', onFsChange);
 }
+
+// ---- second screen: arrow buttons ----
+const linksEl = document.getElementById('links');
+document.querySelectorAll('[data-scroll]').forEach((b) => {
+  b.addEventListener('click', () => {
+    if (b.dataset.scroll === 'links') linksEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});

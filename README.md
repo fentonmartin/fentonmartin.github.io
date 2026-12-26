@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/avatar.jpg" alt="Fenton Martin" width="112" height="112" style="border-radius: 50%;" />
+<img src="public/fen-logo-dark.jpeg" alt="Fenton Martin" width="112" height="112" style="border-radius: 50%;" />
 
 # Fenton Martin
 
@@ -77,11 +77,12 @@ If the check fails, or the Worker isn't configured, the card still works. It jus
 ├── shared/
 │   └── card.js                   # Contact details + vCard builder (used by site and Worker)
 ├── public/
-│   ├── avatar.jpg                # Profile photo
+│   ├── fen-logo-dark.jpeg        # Logo, black background (favicon source, shown in light mode)
+│   ├── fen-logo-light.jpeg       # Logo, white background (shown in dark mode)
 │   ├── favicon.ico / .png        # Browser icons
 │   ├── apple-touch-icon.png      # iOS home-screen icon
 │   ├── og.png                    # Link-preview image (1200×630)
-│   ├── fen-qr.png                # QR code for fen.my.id
+│   ├── fen-my-id.jpeg            # QR code for fen.my.id
 │   ├── robots.txt                # Crawler rules
 │   └── CNAME                     # Custom domain
 ├── src/
@@ -189,7 +190,7 @@ The custom domain `reveal.fen.my.id` is set in `wrangler.toml`, and Cloudflare c
 
 - **Contact details** live in one place: `shared/card.js`. The card, the basic vCard and the Worker's full vCard all read from it. A push deploys both the site and the Worker.
 - **WhatsApp number:** only in the Worker secret (`npx wrangler secret put WA_NUMBER`).
-- **QR code:** replace `public/fen-qr.png` if the domain ever changes.
+- **QR code:** replace `public/fen-my-id.jpeg` if the domain ever changes.
 - **New external scripts or APIs:** add their origin to the CSP in `astro.config.mjs`, or the browser will block them.
 
 ## 📬 Contact
