@@ -295,13 +295,14 @@ body.has-pages { display: block; padding: 0; place-items: initial; }
 
 /* ---- brand favicon in the link pills: white round chip so any icon reads on dark and light pills ---- */
 .pill-ico {
-  flex: none; width: 28px; height: 28px; border-radius: 50%; background: #fff;
+  flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff;
   display: grid; place-items: center; overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.45);
 }
 .pill-ico img { width: 72%; height: 72%; object-fit: contain; display: block; }
 .pill-ico.is-full img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Icon pinned to the left edge of the pill; the label stays centred. */
-.link-pill { position: relative; }
-.link-pill .pill-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); }
+/* 56px pill, 44px chip, 6px inset: the icon sits almost flush with the pill but keeps a safe margin. */
+.link-pill { position: relative; min-height: 56px; padding-top: 0; padding-bottom: 0; padding-inline: 58px; }
+.link-pill .pill-ico { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); }
