@@ -151,6 +151,7 @@ const description = `${CARD.full}, ${CARD.title.toLowerCase()}. Connect on Whats
             <div class="links-front">
               <div class="views" data-views>
                 <div class="view is-active" data-view="home">
+                  <div class="view-head"><h2 class="view-title">Links</h2></div>
                   <div class="links-body">
                     {LINK_CATEGORIES.map((c) => (
                       <button class="wa-send link-pill cat-pill" type="button" data-open={c.id}><span>{c.name}</span></button>

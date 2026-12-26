@@ -153,6 +153,34 @@ if (views.length) {
   if (location.hash.length > 1 && show(location.hash.slice(1)) !== 'home' && linksEl && scroller) scroller.scrollTop = linksEl.offsetTop;
 }
 
+// ---- press feedback: the bounce plays first, then the action runs (page change, link, flip) ----
+// A real click is held back for POP_DELAY ms, the element pops, then the same click is replayed.
+const POP_DELAY = 280;
+const POP_SEL = '.icon-btn, .wa-send, .scroll-btn, .corner, .qr-tap';
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const pop = (el) => {
+  el.classList.remove('is-pop');
+  void el.offsetWidth; // restart the animation on rapid taps
+  el.classList.add('is-pop');
+  el.addEventListener('animationend', () => el.classList.remove('is-pop'), { once: true });
+};
+document.addEventListener('click', (e) => {
+  const el = e.target.closest(POP_SEL);
+  if (!el || !e.isTrusted || el.__replay || calm.matches) return;
+  if (el.__busy) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  pop(el);
+  if (el.hasAttribute('data-theme-toggle')) return; // theme switches at once, the pop plays on top
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  el.__busy = true;
+  setTimeout(() => {
+    el.__busy = false;
+    el.__replay = true;
+    el.click();
+    el.__replay = false;
+  }, POP_DELAY);
+}, true);
+
 // ---- tactile feedback: a short buzz on press where the device supports it ----
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && navigator.vibrate) {
   document.addEventListener('pointerdown', (e) => {
