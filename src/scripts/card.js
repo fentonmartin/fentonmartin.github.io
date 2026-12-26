@@ -89,9 +89,10 @@ if (fs && fsClose) {
 
 // ---- second screen: arrow buttons ----
 const linksEl = document.getElementById('links');
+const scroller = document.querySelector('.pages');
 document.querySelectorAll('[data-scroll]').forEach((b) => {
   b.addEventListener('click', () => {
     if (b.dataset.scroll === 'links') linksEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
+    else scroller?.scrollTo({ top: 0, behavior: 'smooth' });
   });
 });

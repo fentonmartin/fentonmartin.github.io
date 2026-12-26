@@ -47,7 +47,7 @@ body {
     radial-gradient(35% 40% at 80% 70%, var(--blob-b), transparent 70%),
     radial-gradient(30% 30% at 60% 15%, var(--blob-c), transparent 70%),
     var(--bg);
-  filter: blur(20px);
+  transform: translateZ(0);
 }
 
 /* ---- stage + flip ---- */
@@ -171,7 +171,7 @@ h1 {
   background: #111113; color: #fff; border: 0;
 }
 .qr-fs-close svg { width: 20px; height: 20px; }
-html.fs-open, html.fs-open body { overflow: hidden; }
+html.fs-open, html.fs-open body, html.fs-open .pages { overflow: hidden; }
 
 @media (max-width: 420px) {
   .glass { padding: 38px 22px 22px; }
@@ -242,13 +242,19 @@ html.fs-open, html.fs-open body { overflow: hidden; }
 :root.light { --btn-shadow: 0 8px 18px -6px rgba(0,0,0,.32), 0 2px 4px rgba(0,0,0,.12); }
 
 /* ---- two screens: card, then links (scroll / swipe / arrow) ---- */
-html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+/* Full-page snapping lives on its own scroller (not on <html>): one swipe = one page, no in-between state. */
+html:has(.pages), body.has-pages { height: 100%; overflow: hidden; overscroll-behavior: none; }
 body.has-pages { display: block; padding: 0; place-items: initial; }
-.pages { display: block; }
+.pages {
+  height: 100vh; height: 100dvh; overflow-y: auto; overflow-x: hidden;
+  scroll-snap-type: y mandatory; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.pages::-webkit-scrollbar { display: none; }
 .page {
-  min-height: 100vh; min-height: 100svh;
+  min-height: 100vh; min-height: 100dvh;
   display: grid; place-items: center; padding: 24px;
-  scroll-snap-align: start;
+  scroll-snap-align: start; scroll-snap-stop: always;
 }
 .scroll-btn {
   display: grid; place-items: center; cursor: pointer;
@@ -280,7 +286,6 @@ body.has-pages { display: block; padding: 0; place-items: initial; }
   background: var(--glass-edge); opacity: 0.7;
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .scroll-btn[data-scroll="links"] svg { animation: none; }
 }
 
