@@ -132,9 +132,6 @@ const description = `${CARD.full}, ${CARD.title.toLowerCase()}. Connect on Whats
 
     <!-- LINKS: hidden below the card. Scroll, swipe up, or tap the arrow. Same pill style as Send WhatsApp. -->
     <div class="page page-links" id="links">
-    <button class="scroll-btn scroll-out scroll-up" type="button" data-scroll="top" aria-label="Back to card" title="Back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
-    </button>
       <div class="stage">
         <div class="flipper">
           <section class="face front glass links-card" aria-label="Links">
@@ -152,7 +149,7 @@ const description = `${CARD.full}, ${CARD.title.toLowerCase()}. Connect on Whats
                   {i > 0 && <hr class="links-sep" />}
                   {group.map((l) => (
                     <a class="wa-send link-pill" href={l.url} target="_blank" rel="noopener">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+                      <span class={`pill-ico${l.full ? ' is-full' : ''}`} aria-hidden="true"><img src={l.icon} alt="" width="26" height="26" loading="eager" decoding="async" /></span>
                       <span>{l.name}</span>
                     </a>
                   ))}

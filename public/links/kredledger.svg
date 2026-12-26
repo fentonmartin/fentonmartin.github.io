@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571 484" width="571" height="484" role="img" aria-labelledby="t d">
+  <title id="t">KredLedger</title>
+  <desc id="d">Monogram KredLedger.</desc>
+  <!--
+    Traced from logo.png by colour with brand/vectorize.html — the boundaries
+    come from the pixels, not by eye. Cleaned afterwards, without moving a
+    single real corner:
+      · anti-aliased slivers along the gold edges dropped (they were 2-3 point
+        fragments, an artefact of the raster, not part of the mark)
+      · 1px pixel staircases along the long diagonals collapsed onto the
+        straight lines they were approximating
+      · duplicate start/end points merged
+    Structure #2C2E33, gold #BE881A.
+  -->
+  <g fill="#2C2E33" fill-rule="evenodd">
+    <!-- upper-left: bar, chamfer, and the counter -->
+    <path d="M0 2 L175 1 L175 8 L174 11 L113 70 L111 53 L56 53 L58 126 L0 185 Z"/>
+    <!-- centre chevron -->
+    <path d="M304 3 L345 4 L120 236 L347 484 L266 483 L41 237 L43 232 L239 35 L270 4 Z"/>
+    <!-- right group -->
+    <path d="M445 4 L446 313 L571 313 L571 484 L441 484 L386 431 L510 430 L510 372 L388 372 L388 67 Z"/>
+    <!-- right riser -->
+    <path d="M494 4 L549 73 L549 264 L497 263 L494 77 Z"/>
+    <!-- lower-left: bar, chamfer, and the counter -->
+    <path d="M0 291 L56 349 L54 427 L115 427 L116 415 L176 478 L176 484 L0 484 Z"/>
+  </g>
+
+  <!-- gold triangle -->
+  <path d="M329 104 L328 374 L199 232 Z" fill="#BE881A"/>
+</svg>
