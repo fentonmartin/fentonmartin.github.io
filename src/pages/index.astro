@@ -167,10 +167,12 @@ const description = `${CARD.full}, ${CARD.title.toLowerCase()}. Connect on Whats
                     </div>
                     <div class="links-body">
                       {c.links.map((l) => (
-                        <a class="wa-send link-pill" href={l.url} {...(l.external === false ? {} : { target: '_blank', rel: 'noopener' })}>
-                          <span class={`pill-ico${l.full ? ' is-full' : ''}`} aria-hidden="true"><img src={l.icon} alt="" width="26" height="26" loading="eager" decoding="async" /></span>
-                          <span>{l.name}</span>
-                        </a>
+                        (!l.reveal || revealReady) && (
+                          <a class="wa-send link-pill" id={l.reveal ? 'wa-send-link' : undefined} hidden={l.reveal ? true : undefined} href={l.url} {...(l.external === false ? {} : { target: '_blank', rel: 'noopener' })}>
+                            <span class={`pill-ico${l.full ? ' is-full' : ''}`} aria-hidden="true"><img src={l.icon} alt="" width="26" height="26" loading="eager" decoding="async" /></span>
+                            <span>{l.name}</span>
+                          </a>
+                        )
                       ))}
                     </div>
                   </div>

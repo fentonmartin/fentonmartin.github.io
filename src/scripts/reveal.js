@@ -10,6 +10,7 @@ const REQUEST_TIMEOUT = 10000;
 function init() {
   const host = document.getElementById('ts-host');
   const send = document.getElementById('wa-send');
+  const sendLink = document.getElementById('wa-send-link'); // same button inside Links > Services
   const save = document.getElementById('save-contact');
   if (!host || !send || !save) return;
   const endpoint = host.dataset.endpoint;
@@ -35,6 +36,7 @@ function init() {
     try { save.href = URL.createObjectURL(new Blob([d.vcard], { type: 'text/vcard' })); } catch {}
     send.href = `https://wa.me/${d.wa}`;
     send.hidden = false;
+    if (sendLink) { sendLink.href = send.href; sendLink.hidden = false; }
   };
 
   const onToken = async (token) => {
