@@ -125,7 +125,7 @@ if (views.length) {
   };
   // Too many links for the screen: the list scrolls inside the card (title, Back and footer stay put).
   // Soft fades at the top/bottom edge show that there is more to scroll.
-  const CHROME = 360; // card padding + title + footer + page margins, in px
+  const CHROME = 215; // card top row (buttons + title) + footer + page margins, in px
   const edges = (b) => {
     b.toggleAttribute('data-top', b.scrollTop > 2);
     b.toggleAttribute('data-bottom', b.scrollTop + b.clientHeight < b.scrollHeight - 2);
