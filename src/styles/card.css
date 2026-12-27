@@ -380,3 +380,6 @@ body.has-pages { display: block; padding: 0; place-items: initial; }
 .links-dots { display: flex; justify-content: center; gap: 7px; margin-top: 16px; }
 .links-dots span { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.4; }
 .links-body .feedback-pill { margin-top: 16px; }
+/* Give Feedback uses the same colours as "Send WhatsApp" (ink background, inverted text) */
+.wa-send.link-pill.feedback-pill,
+.wa-send.link-pill.feedback-pill:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
