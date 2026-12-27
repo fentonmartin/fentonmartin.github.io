@@ -156,6 +156,8 @@ const description = `${CARD.full}, ${CARD.title.toLowerCase()}. Connect on Whats
                     {LINK_CATEGORIES.map((c) => (
                       <button class="wa-send link-pill cat-pill" type="button" data-open={c.id}><span>{c.name}</span></button>
                     ))}
+                    <div class="links-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <a class="wa-send link-pill feedback-pill" href="https://docs.google.com/forms/d/e/1FAIpQLSctK0FW5egMUqliJSfS59UR_g17K0vlpJ5azd1refDeIbqDTg/viewform" target="_blank" rel="noopener noreferrer"><span>Give Feedback</span></a>
                   </div>
                 </div>
                 {LINK_CATEGORIES.map((c) => (

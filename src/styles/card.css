@@ -377,3 +377,6 @@ body.has-pages { display: block; padding: 0; place-items: initial; }
 }
 .is-pop { animation: pop 0.46s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
 @media (prefers-reduced-motion: reduce) { .is-pop { animation: none; } }
+.links-dots { display: flex; justify-content: center; gap: 7px; margin-top: 16px; }
+.links-dots span { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.4; }
+.links-body .feedback-pill { margin-top: 16px; }
