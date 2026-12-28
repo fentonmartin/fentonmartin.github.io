@@ -391,19 +391,22 @@ body.has-pages { display: block; padding: 0; place-items: initial; }
 
 /* ---- company dialog (Brand & Business): icon, name, industry, description, black Visit Website ---- */
 .co-dialog { border: 0; padding: 0; background: transparent; color: var(--ink); max-width: min(92vw, 380px); width: 100%; overflow: visible; }
-.co-dialog::backdrop { background: rgba(0, 0, 0, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.co-dialog::backdrop { background: rgba(0, 0, 0, 0.18); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .co-box {
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 52px 24px 24px; border-radius: 28px;
-  background: var(--pill-bg); border: 1px solid var(--pill-edge); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 52px 24px 24px; border-radius: 32px;
+  /* same glass recipe as the card (.glass) */
+  background: linear-gradient(160deg, var(--glass-shine), transparent 42%), var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-shine), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
 }
-:root.dark .co-box { background: #1a1a1d; }
 .co-close { position: absolute; top: 12px; right: 12px; }
 .co-ico { position: static; width: 72px; height: 72px; transform: none; }
 .co-name { margin: 14px 0 8px; font-family: var(--font-brand); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
 .co-industry {
   padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em;
-  border: 1px solid var(--pill-edge); opacity: 0.85;
+  border: 1px solid var(--glass-edge); background: var(--icon-bg); opacity: 0.9;
 }
 .co-about { margin: 16px 0 22px; font-size: 0.95rem; line-height: 1.55; opacity: 0.85; }
 /* Visit Website is always black (white text); in dark mode a light edge keeps it visible on the dialog */
