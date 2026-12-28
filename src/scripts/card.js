@@ -153,6 +153,15 @@ if (views.length) {
   if (location.hash.length > 1 && show(location.hash.slice(1)) !== 'home' && linksEl && scroller) scroller.scrollTop = linksEl.offsetTop;
 }
 
+// ---- company dialogs (Links > Brand & Business) ----
+document.querySelectorAll('[data-company]').forEach((b) => b.addEventListener('click', () => {
+  const d = [...document.querySelectorAll('[data-dialog]')].find((x) => x.dataset.dialog === b.dataset.company);
+  if (d && !d.open) d.showModal();
+}));
+document.querySelectorAll('dialog[data-dialog]').forEach((d) => {
+  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-dialog-close]')) d.close(); }); // backdrop or X
+});
+
 // ---- press feedback: the bounce plays first, then the action runs (page change, link, flip) ----
 // A real click is held back for POP_DELAY ms, the element pops, then the same click is replayed.
 const POP_DELAY = 280;

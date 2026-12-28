@@ -167,8 +167,13 @@ const description = `${CARD.full}, ${CARD.title.toLowerCase()}. Connect on Whats
                     </div>
                     <div class="links-body">
                       {c.links.map((l) => (
-                        (!l.reveal || revealReady) && (
-                          <a class="wa-send link-pill" id={l.reveal ? 'wa-send-link' : undefined} hidden={l.reveal ? true : undefined} href={l.url} {...(l.external === false ? {} : { target: '_blank', rel: 'noopener' })}>
+                        l.about ? (
+                          <button class="wa-send link-pill" type="button" data-company={l.name}>
+                            <span class={`pill-ico${l.full ? ' is-full' : ''}`} aria-hidden="true"><img src={l.icon} alt="" width="26" height="26" loading="eager" decoding="async" /></span>
+                            <span>{l.name}</span>
+                          </button>
+                        ) : (
+                          <a class="wa-send link-pill" href={l.url} target="_blank" rel="noopener">
                             <span class={`pill-ico${l.full ? ' is-full' : ''}`} aria-hidden="true"><img src={l.icon} alt="" width="26" height="26" loading="eager" decoding="async" /></span>
                             <span>{l.name}</span>
                           </a>
@@ -203,6 +208,22 @@ const description = `${CARD.full}, ${CARD.title.toLowerCase()}. Connect on Whats
     </main>
 
     {revealReady && <div id="ts-host" class="ts-host" aria-hidden="true" data-endpoint={revealEndpoint} data-sitekey={turnstileKey}></div>}
+
+    <!-- Company dialogs (Links > Brand & Business): what it is, industry, then Visit Website -->
+    {LINK_CATEGORIES.flatMap((c) => c.links.filter((l) => l.about)).map((l) => (
+      <dialog class="co-dialog" data-dialog={l.name} aria-labelledby={`co-${l.name.replace(/\W+/g, '-').toLowerCase()}`}>
+        <div class="co-box">
+          <button class="corner co-close" type="button" data-dialog-close aria-label="Close" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+          <span class={`pill-ico co-ico${l.full ? ' is-full' : ''}`} aria-hidden="true"><img src={l.icon} alt="" width="44" height="44" decoding="async" /></span>
+          <h3 class="co-name" id={`co-${l.name.replace(/\W+/g, '-').toLowerCase()}`}>{l.name}</h3>
+          <span class="co-industry">{l.industry}</span>
+          <p class="co-about">{l.about}</p>
+          <a class="wa-send co-visit" href={l.url} target="_blank" rel="noopener noreferrer"><span>Visit Website</span></a>
+        </div>
+      </dialog>
+    ))}
 
     <!-- Full-screen QR viewer (same pattern as berani-co-id QRIS) -->
     <div id="qr-fs" class="qr-fs" role="dialog" aria-modal="true" aria-label="QR code full screen" hidden>
