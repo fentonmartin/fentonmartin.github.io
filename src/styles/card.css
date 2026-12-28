@@ -409,9 +409,8 @@ body.has-pages { display: block; padding: 0; place-items: initial; }
   border: 1px solid var(--glass-edge); background: var(--icon-bg); opacity: 0.9;
 }
 .co-about { margin: 16px 0 22px; font-size: 0.95rem; line-height: 1.55; opacity: 0.85; }
-/* Visit Website is always black (white text); in dark mode a light edge keeps it visible on the dialog */
-.wa-send.co-visit, .wa-send.co-visit:hover { width: 100%; min-height: 56px; background: #000; color: #fff; border-color: #000; }
-:root.dark .wa-send.co-visit, :root.dark .wa-send.co-visit:hover { border-color: rgba(255, 255, 255, 0.3); }
+/* Visit Website follows the theme, like Send WhatsApp: black in light mode, white in dark mode */
+.wa-send.co-visit, .wa-send.co-visit:hover { width: 100%; min-height: 56px; background: var(--ink); color: var(--bg); border-color: var(--ink); }
 html:has(dialog[open]) .pages { overflow: hidden; }
 
 .wa-send.co-visit { margin-top: 0; }

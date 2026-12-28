@@ -1,7 +1,7 @@
 // Links on the second (hidden) screen of the card, grouped in categories.
 // The screen first lists the categories (text only); tapping one slides in its links.
 // icon = favicon of the site (public/links); full = square artwork that fills the round chip.
-// A link with `about` (company entries) opens a dialog first: description, industry, then a black "Visit Website" button. Categories and the links inside each are sorted A-Z (except categories with keepOrder).
+// A link with `about` (company entries) opens a dialog first: description, industry, then a "Visit Website" button in the theme ink colour. Categories and the links inside each are sorted A-Z (except categories with keepOrder).
 const CATEGORIES = [
   {
     id: 'brand-business',
@@ -28,10 +28,26 @@ const CATEGORIES = [
     id: 'product-ai',
     name: 'Product & AI',
     links: [
-      { name: 'Berani AI', icon: '/links/berani.png', full: true, url: 'https://berani.ai/' },
-      { name: 'Fayolex', icon: '/links/fayolex.png', full: true, url: 'https://www.fayolex.co.id/' },
-      { name: 'Kredledger', icon: '/links/kredledger.svg', full: false, url: 'https://kredledger.com/' },
-      { name: 'Taaruf.co', icon: '/links/taaruf.png', full: true, url: 'https://taaruf.co/' },
+      {
+        name: 'Berani AI', icon: '/links/berani.png', full: true, url: 'https://berani.ai/',
+        industry: 'AI & Community',
+        about: 'An Indonesian community platform for AI prompts. Find, use and share prompts in Bahasa Indonesia for productivity, business, marketing, content creation and coding.',
+      },
+      {
+        name: 'Fayolex', icon: '/links/fayolex.png', full: true, url: 'https://www.fayolex.co.id/',
+        industry: 'HR Technology',
+        about: 'An AI-powered employee experience and engagement platform that goes beyond HRIS, bringing culture, talent, learning and self-service into one system.',
+      },
+      {
+        name: 'Kredledger', icon: '/links/kredledger.svg', full: false, url: 'https://kredledger.com/',
+        industry: 'Trust Infrastructure',
+        about: 'Makes trust provable: company documents are verified through a formal process, the result is recorded so it cannot be altered, then issued as digital proof anyone can check.',
+      },
+      {
+        name: 'Taaruf.co', icon: '/links/taaruf.png', full: true, url: 'https://taaruf.co/',
+        industry: 'Islamic Pre-marriage',
+        about: 'Taaruf Universe, an Islamic pre-marriage ecosystem that protects etiquette, trust and privacy, open to partnerships and collaboration.',
+      },
     ],
   },
   {
