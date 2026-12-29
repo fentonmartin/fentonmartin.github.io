@@ -57,6 +57,7 @@ const CATEGORIES = [
     links: [
       { name: 'WA Link', icon: '/links/tool-wa-link.svg', full: false, url: 'https://lab.fen.my.id/wa-link' },
       { name: 'QR Generator', icon: '/links/tool-qr-generator.svg', full: false, url: 'https://lab.fen.my.id/qr-generator' },
+      { name: 'QR Scanner', icon: '/links/tool-qr-scanner.svg', full: false, url: 'https://lab.fen.my.id/qr-scanner' },
       { name: 'Name Card Studio', icon: '/links/tool-card-studio.svg', full: false, url: 'https://lab.fen.my.id/card-studio' },
       { name: 'Document Copy Marker', icon: '/links/tool-copy-marker.svg', full: false, url: 'https://lab.fen.my.id/copy-marker' },
       { name: 'Document Print Impose', icon: '/links/tool-impose.svg', full: false, url: 'https://lab.fen.my.id/impose' },

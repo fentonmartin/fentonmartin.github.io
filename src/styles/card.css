@@ -418,3 +418,11 @@ html:has(dialog[open]) .pages { overflow: hidden; }
 /* ---- QRIS card (third screen): same frame as the QR; the PNG already carries its own quiet zone,
         so it is shown whole (no crop) on a white rounded tile ---- */
 .qris-frame img { transform: none; }
+
+/* QRIS wordmark as the screen title (same place as "Links"): an alpha mask filled with the ink colour,
+   so it is white in dark mode and black in light mode */
+.scan-title { display: flex; align-items: center; justify-content: center; height: 40px; }
+.qris-logo {
+  display: block; height: 28px; aspect-ratio: 164 / 64; background-color: var(--ink);
+  -webkit-mask: url(/qris-logo.png) center / contain no-repeat; mask: url(/qris-logo.png) center / contain no-repeat;
+}
