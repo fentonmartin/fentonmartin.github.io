@@ -52,7 +52,15 @@ syncTheme();
 
 // ---- full-screen QR ----
 if (fs && fsClose) {
-  const openFs = () => {
+  const fsImg = fs.querySelector('.qr-fs-img');
+  const fsCap = fs.querySelector('.qr-fs-cap');
+  const dflt = { src: fsImg.getAttribute('src'), alt: fsImg.getAttribute('alt'), cap: fsCap.textContent };
+  const openFs = (e) => {
+    // A QR button may name its own image and caption (QRIS card); otherwise the card's own QR is shown.
+    const b = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget : null;
+    fsImg.setAttribute('src', (b && b.dataset.fullSrc) || dflt.src);
+    fsImg.setAttribute('alt', (b && b.dataset.fullCap) || dflt.alt);
+    fsCap.textContent = (b && b.dataset.fullCap) || dflt.cap;
     lastFocus = document.activeElement;
     fs.hidden = false;
     root.classList.add('fs-open');
@@ -96,7 +104,7 @@ const linksEl = document.getElementById('links');
 const scroller = document.querySelector('.pages');
 document.querySelectorAll('[data-scroll]').forEach((b) => {
   b.addEventListener('click', () => {
-    linksEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(b.dataset.scroll)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
 
@@ -125,7 +133,7 @@ if (views.length) {
   };
   // Too many links for the screen: the list scrolls inside the card (title, Back and footer stay put).
   // Soft fades at the top/bottom edge show that there is more to scroll.
-  const CHROME = 215; // card top row (buttons + title) + footer + page margins, in px
+  const CHROME = 270; // card top row (buttons + title) + footer + page margins + the arrow below the card, in px
   const edges = (b) => {
     b.toggleAttribute('data-top', b.scrollTop > 2);
     b.toggleAttribute('data-bottom', b.scrollTop + b.clientHeight < b.scrollHeight - 2);

@@ -87,6 +87,7 @@ If the check fails, or the Worker isn't configured, the card still works. It jus
 │   ├── icon-192.png / icon-512.png  # PWA icons (dark logo)
 │   ├── og.png                    # Link-preview image (1200×630)
 │   ├── fen-my-id.jpeg            # QR code for fen.my.id
+│   ├── qris-permata.png / qris-ovo.png  # QRIS codes on the third screen (palette PNG, ~30 KB each)
 │   ├── robots.txt                # Crawler rules
 │   └── CNAME                     # Custom domain
 ├── src/
